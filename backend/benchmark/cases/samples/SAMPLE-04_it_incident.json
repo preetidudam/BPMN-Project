@@ -1,0 +1,200 @@
+{
+  "id": "SAMPLE-04",
+  "title": "IT Incident Resolution",
+  "split": "sample",
+  "categories": [
+    "xor",
+    "multi_actor"
+  ],
+  "source": "frontend/src/samples.js ('it_incident')",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "A user logs a critical service outage ticket. Tier 1 Support investigates the issue. If it is a known issue, Tier 1 applies standard remediation. If it is an unknown issue, Tier 1 escalates to the DevOps engineering team. The DevOps team fixes the bug, verifies service restoration, and closes the ticket.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Log Service Outage Ticket",
+        "actor": "User"
+      },
+      {
+        "id": "T2",
+        "name": "Investigate Issue",
+        "actor": "Tier 1 Support"
+      },
+      {
+        "id": "T3",
+        "name": "Apply Standard Remediation",
+        "actor": "Tier 1 Support"
+      },
+      {
+        "id": "T4",
+        "name": "Escalate to DevOps Team",
+        "actor": "Tier 1 Support"
+      },
+      {
+        "id": "T5",
+        "name": "Fix Bug",
+        "actor": "DevOps Engineering Team"
+      },
+      {
+        "id": "T6",
+        "name": "Verify Service Restoration",
+        "actor": "DevOps Engineering Team"
+      },
+      {
+        "id": "T7",
+        "name": "Close Ticket",
+        "actor": "DevOps Engineering Team"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_KNOWN",
+        "type": "end",
+        "name": "Issue Remediated"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Ticket Closed"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR",
+        "type": "exclusive",
+        "condition": "Is Issue Known?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T3",
+        "label": "Known Issue"
+      },
+      {
+        "from": "T3",
+        "to": "E_END_KNOWN",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T4",
+        "label": "Unknown Issue"
+      },
+      {
+        "from": "T4",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "T6",
+        "label": null
+      },
+      {
+        "from": "T6",
+        "to": "T7",
+        "label": null
+      },
+      {
+        "from": "T7",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Log Critical Service Outage Ticket",
+        "Log Ticket"
+      ],
+      "actors": [
+        "User"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Tier 1 Support",
+        "Tier 1"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Tier 1 Support",
+        "Tier 1"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Escalate Issue",
+        "Escalate to DevOps Engineering Team"
+      ],
+      "actors": [
+        "Tier 1 Support",
+        "Tier 1"
+      ]
+    },
+    "T5": {
+      "aliases": [],
+      "actors": [
+        "DevOps Engineering Team",
+        "DevOps Team"
+      ]
+    },
+    "T6": {
+      "aliases": [],
+      "actors": [
+        "DevOps Engineering Team",
+        "DevOps Team"
+      ]
+    },
+    "T7": {
+      "aliases": [],
+      "actors": [
+        "DevOps Engineering Team",
+        "DevOps Team"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Known Issue": [
+      "Known",
+      "Yes"
+    ],
+    "Unknown Issue": [
+      "Unknown",
+      "No"
+    ]
+  },
+  "notes": "Judgement call for review: the text does not say whether the known-issue path also closes the ticket; the gold ends that path after remediation. Candidate UNDEFINED_END ambiguity for the engine."
+}

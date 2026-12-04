@@ -1,0 +1,2579 @@
+[
+  {
+    "case_id": "TC-V1-01",
+    "verification": "spec",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Place Order",
+        "Customer"
+      ],
+      [
+        "Verify Order Details",
+        "Sales Representative"
+      ],
+      [
+        "Pack Items",
+        "Warehouse Employee"
+      ],
+      [
+        "Deliver Package",
+        "Courier"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "TC-V1-02",
+    "verification": "spec",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "TC-V1-03",
+    "verification": "spec",
+    "scope": "unsupported",
+    "categories": [
+      "parallel",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "PARALLEL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "PARALLEL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "TC-V1-04",
+    "verification": "spec",
+    "scope": "unsupported",
+    "categories": [
+      "loop",
+      "xor",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL",
+      "LOOP"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL",
+      "LOOP"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "TC-V1-05",
+    "verification": "spec",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Submit Commercial Loan Application",
+        "Customer"
+      ],
+      [
+        "Review Documentation",
+        "Loan Intake Officer"
+      ],
+      [
+        "Assess Financial Risk Profile",
+        "Credit Analyst"
+      ],
+      [
+        "Make Final Lending Decision",
+        "Branch Manager"
+      ],
+      [
+        "Issue Loan Agreement Package",
+        "Loan Administrator"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "TC-V1-06",
+    "verification": "spec",
+    "scope": "unsupported",
+    "categories": [
+      "loop",
+      "xor",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNANCHORED_EVENT"
+    ],
+    "unsupported_kinds": [
+      "CONDITIONAL",
+      "LOOP"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL",
+      "LOOP"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "TC-V1-07",
+    "verification": "spec",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "merge",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNANCHORED_EVENT"
+    ],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "TC-V1-08",
+    "verification": "spec",
+    "scope": "unsupported",
+    "categories": [
+      "parallel",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "PARALLEL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "PARALLEL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "TC-V1-09",
+    "verification": "spec",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "parallel",
+      "loop",
+      "multi_actor",
+      "combined"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNANCHORED_EVENT"
+    ],
+    "unsupported_kinds": [
+      "CONDITIONAL",
+      "LOOP",
+      "PARALLEL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL",
+      "LOOP",
+      "PARALLEL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "TC-V1-10",
+    "verification": "spec",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "ambiguous_text",
+      "single_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "SAMPLE-01",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "SAMPLE-02",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "parallel",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "PARALLEL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "PARALLEL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "SAMPLE-03",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "SAMPLE-04",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-01",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "single_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Receive Returned Book",
+        "Librarian"
+      ],
+      [
+        "Inspect Book",
+        "Librarian"
+      ],
+      [
+        "Update Loan Record",
+        "Librarian"
+      ],
+      [
+        "Place Book",
+        "Librarian"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-02",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "passive_voice"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Book Appointment",
+        "Patient"
+      ],
+      [
+        "Confirm Booking",
+        "Receptionist"
+      ],
+      [
+        "Record Patient's Vital Signs",
+        "Nurse"
+      ],
+      [
+        "Examine Patient",
+        "Doctor"
+      ],
+      [
+        "Write Prescription",
+        "Doctor"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-03",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "merge",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-04",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "nested_xor",
+      "merge",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNANCHORED_EVENT"
+    ],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-05",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "nested_xor",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-06",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "parallel",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "PARALLEL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "PARALLEL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-07",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "parallel",
+      "nested_and_in_xor",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNANCHORED_EVENT"
+    ],
+    "unsupported_kinds": [
+      "CONDITIONAL",
+      "PARALLEL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL",
+      "PARALLEL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-08",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "parallel",
+      "xor",
+      "nested_xor_in_and",
+      "merge",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL",
+      "PARALLEL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL",
+      "PARALLEL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-09",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "loop",
+      "xor",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL",
+      "LOOP"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL",
+      "LOOP"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-10",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "loop",
+      "xor",
+      "parallel",
+      "combined",
+      "multi_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL",
+      "LOOP",
+      "PARALLEL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL",
+      "LOOP",
+      "PARALLEL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-11",
+    "verification": "draft",
+    "scope": "clarification",
+    "categories": [
+      "ambiguous_text"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "needs_clarification",
+    "status": "unsupported_construct",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "gold_ambiguity_types": [
+      "BRANCH_SCOPE",
+      "MISSING_ELSE_BRANCH",
+      "UNKNOWN_ACTOR"
+    ],
+    "type_hits": [],
+    "invented_model": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-12",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "ambiguous_text",
+      "out_of_scope"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "out_of_scope",
+    "status": "unsupported_construct",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL",
+      "OUT_OF_SCOPE"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "OUT_OF_SCOPE"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-13",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "passive_voice"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "needs_clarification",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNANCHORED_EVENT",
+      "UNPARSEABLE_CLAUSE"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-14",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "alias"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Prepare Quarterly Forecast",
+        "Regional Sales Manager"
+      ],
+      [
+        "Review Forecast",
+        "Finance Controller"
+      ],
+      [
+        "Present Forecast",
+        "Regional Sales Manager"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-15",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "pronoun"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Inspect Machine",
+        "Technician"
+      ],
+      [
+        "Replace Worn Parts",
+        "Technician"
+      ],
+      [
+        "Sign Maintenance Report",
+        "Supervisor"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-16",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "coordination"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Examine and Test Sample",
+        "Quality Inspector"
+      ],
+      [
+        "Record Results",
+        "Lab Assistant"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-17",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "coordination"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Greet Visitor",
+        "Receptionist"
+      ],
+      [
+        "Issue Visitor Badge",
+        "Receptionist"
+      ],
+      [
+        "Escort Visitor",
+        "Host"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-18",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "ordering"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "needs_clarification",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNPARSEABLE_CLAUSE"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-19",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "phrasal_verb"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Fill",
+        "Employee"
+      ],
+      [
+        "Send Travel Request Form",
+        "Employee"
+      ],
+      [
+        "Sign",
+        "Line Manager"
+      ],
+      [
+        "Book Flight",
+        "Travel Desk"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-20",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "light_verb"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Inspect",
+        "Auditor"
+      ],
+      [
+        "Make Final Assessment",
+        "Audit Lead"
+      ],
+      [
+        "Prepare Audit Report",
+        "Compliance Team"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-21",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "trigger"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Arrive",
+        "New Support Request"
+      ],
+      [
+        "Log Request",
+        "Service Desk"
+      ],
+      [
+        "Analyse Request",
+        "Support Engineer"
+      ],
+      [
+        "Inform Customer",
+        "Service Desk"
+      ]
+    ],
+    "score": {
+      "task_precision": 0.75,
+      "task_recall": 1.0,
+      "task_f1": 0.8571,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": false,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": [
+        "Arrive"
+      ]
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-22",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "numbered_list",
+      "system_actor"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Enter Delivery Address",
+        "Customer"
+      ],
+      [
+        "Calculate Shipping Cost",
+        "System"
+      ],
+      [
+        "Confirm Order",
+        "Customer"
+      ],
+      [
+        "Send Confirmation Email",
+        "System"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-23",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "nominalization"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Draft Project Charter",
+        "Project Manager"
+      ],
+      [
+        "Approve Charter",
+        "Steering Committee"
+      ],
+      [
+        "Schedule Kick-Off Meeting",
+        "Project Manager"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-24",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "false_positive_control"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Check Applicant's Eligibility",
+        "Loan Officer"
+      ],
+      [
+        "Verify Customer's Identity Documents",
+        "Loan Officer"
+      ],
+      [
+        "Record Requested Loan Amount",
+        "Credit Team"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-25",
+    "verification": "draft",
+    "scope": "clarification",
+    "categories": [
+      "ambiguous_text",
+      "passive_voice"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNKNOWN_ACTOR"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "gold_ambiguity_types": [
+      "UNKNOWN_ACTOR"
+    ],
+    "type_hits": [
+      "UNKNOWN_ACTOR"
+    ],
+    "invented_model": false,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-26",
+    "verification": "draft",
+    "scope": "clarification",
+    "categories": [
+      "ambiguous_text",
+      "pronoun"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "AMBIGUOUS_PRONOUN"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "gold_ambiguity_types": [
+      "AMBIGUOUS_PRONOUN"
+    ],
+    "type_hits": [
+      "AMBIGUOUS_PRONOUN"
+    ],
+    "invented_model": false,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-27",
+    "verification": "draft",
+    "scope": "clarification",
+    "categories": [
+      "ambiguous_text",
+      "alias"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "AMBIGUOUS_REFERENCE"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "gold_ambiguity_types": [
+      "AMBIGUOUS_REFERENCE"
+    ],
+    "type_hits": [
+      "AMBIGUOUS_REFERENCE"
+    ],
+    "invented_model": false,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-28",
+    "verification": "draft",
+    "scope": "clarification",
+    "categories": [
+      "ambiguous_text",
+      "modality"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "HEDGED_ACTIVITY"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "gold_ambiguity_types": [
+      "HEDGED_ACTIVITY"
+    ],
+    "type_hits": [
+      "HEDGED_ACTIVITY"
+    ],
+    "invented_model": false,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-29",
+    "verification": "draft",
+    "scope": "clarification",
+    "categories": [
+      "ambiguous_text",
+      "negation"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "NEGATED_ACTIVITY"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "gold_ambiguity_types": [
+      "NEGATED_ACTIVITY"
+    ],
+    "type_hits": [
+      "NEGATED_ACTIVITY"
+    ],
+    "invented_model": false,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-30",
+    "verification": "draft",
+    "scope": "clarification",
+    "categories": [
+      "non_process"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "no_process_found",
+    "status": "no_process_found",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "NO_PROCESS_FOUND"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "gold_ambiguity_types": [
+      "NO_PROCESS_FOUND"
+    ],
+    "type_hits": [
+      "NO_PROCESS_FOUND"
+    ],
+    "invented_model": false,
+    "engine_status": "no_process_found"
+  },
+  {
+    "case_id": "DEV-31",
+    "verification": "draft",
+    "scope": "clarification",
+    "categories": [
+      "ambiguous_text",
+      "ordering"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "needs_clarification",
+    "status": "needs_clarification",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNANCHORED_EVENT"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "gold_ambiguity_types": [
+      "UNANCHORED_EVENT"
+    ],
+    "type_hits": [
+      "UNANCHORED_EVENT"
+    ],
+    "invented_model": false,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-32",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "out_of_scope"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "out_of_scope",
+    "status": "out_of_scope",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "OUT_OF_SCOPE"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "OUT_OF_SCOPE"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "out_of_scope"
+  },
+  {
+    "case_id": "DEV-C01",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "amount_threshold"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-C02",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "amount_threshold"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-C03",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "amount_threshold"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-C04",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "eligibility"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-C05",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "eligibility"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-C06",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "deadline"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "needs_clarification",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNANCHORED_EVENT"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": false,
+    "all_expected_kinds_detected": false,
+    "flattened": false,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-C07",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "deadline"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-C08",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "incomplete_application"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-C09",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "incomplete_application"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-C10",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "customer_verification"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-C11",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "customer_verification"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "needs_clarification",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNANCHORED_EVENT",
+      "UNKNOWN_ACTOR"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": false,
+    "all_expected_kinds_detected": false,
+    "flattened": false,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-C12",
+    "verification": "draft",
+    "scope": "unsupported",
+    "categories": [
+      "xor",
+      "implicit_condition",
+      "multi_actor",
+      "eligibility"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "unsupported_construct",
+    "status": "unsupported_construct",
+    "status_match": true,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "CONDITIONAL"
+    ],
+    "steps": null,
+    "expected_kinds": [
+      "CONDITIONAL"
+    ],
+    "declined_as_unsupported": true,
+    "all_expected_kinds_detected": true,
+    "flattened": false,
+    "engine_status": "unsupported_construct"
+  },
+  {
+    "case_id": "DEV-C13",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "false_positive_control"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Record Customer's Eligibility Status",
+        "Clerk"
+      ],
+      [
+        "Review Record",
+        "Supervisor"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-C14",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "false_positive_control"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Submit Complete Application",
+        "Applicant"
+      ],
+      [
+        "File Application",
+        "Officer"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-C15",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "false_positive_control"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Verify Customer's Identity Card",
+        "Cashier"
+      ],
+      [
+        "Open Account",
+        "Cashier"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-C16",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "false_positive_control"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Calculate Total Amount",
+        "Analyst"
+      ],
+      [
+        "Sign Summary",
+        "Manager"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-C17",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "false_positive_control"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "out_of_scope",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [],
+    "unsupported_kinds": [
+      "OUT_OF_SCOPE"
+    ],
+    "steps": null,
+    "engine_status": "out_of_scope"
+  },
+  {
+    "case_id": "DEV-C18",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "false_positive_control"
+    ],
+    "paraphrase_of": null,
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Complete Enrollment Form",
+        "Student"
+      ],
+      [
+        "Enter Form",
+        "Registrar"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-P01",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "paraphrase"
+    ],
+    "paraphrase_of": "TC-V1-01",
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Place Order",
+        "Customer"
+      ],
+      [
+        "Verify Order Details",
+        "Sales Representative"
+      ],
+      [
+        "Pack Items",
+        "Warehouse Employee"
+      ],
+      [
+        "Deliver Package",
+        "Courier"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-P02",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "paraphrase"
+    ],
+    "paraphrase_of": "TC-V1-01",
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Place Order",
+        "Customer"
+      ],
+      [
+        "Verify Order Details",
+        "Sales Representative"
+      ],
+      [
+        "Pack Items",
+        "Warehouse Employee"
+      ],
+      [
+        "Deliver Package",
+        "Courier"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-P03",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "paraphrase"
+    ],
+    "paraphrase_of": "TC-V1-01",
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Use Web Portal",
+        "Customer"
+      ],
+      [
+        "Place Order",
+        "Customer"
+      ],
+      [
+        "Verify Order Details",
+        "Sales Representative"
+      ],
+      [
+        "Pack Items",
+        "Warehouse Employee"
+      ],
+      [
+        "Deliver Package",
+        "Courier"
+      ]
+    ],
+    "score": {
+      "task_precision": 0.8,
+      "task_recall": 1.0,
+      "task_f1": 0.8889,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": false,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": [
+        "Use Web Portal"
+      ]
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-P04",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "paraphrase"
+    ],
+    "paraphrase_of": "TC-V1-05",
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Submit Commercial Loan Application",
+        "Customer"
+      ],
+      [
+        "Review Documentation",
+        "Loan Intake Officer"
+      ],
+      [
+        "Assess Financial Risk Profile",
+        "Credit Analyst"
+      ],
+      [
+        "Make Final Lending Decision",
+        "Branch Manager"
+      ],
+      [
+        "Issue Loan Agreement Package",
+        "Loan Administrator"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-P05",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "paraphrase"
+    ],
+    "paraphrase_of": "TC-V1-05",
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Submit Commercial Loan Application",
+        "Customer"
+      ],
+      [
+        "Review Documentation",
+        "Loan Intake Officer"
+      ],
+      [
+        "Assess Financial Risk Profile",
+        "Credit Analyst"
+      ],
+      [
+        "Make Final Lending Decision",
+        "Branch Manager"
+      ],
+      [
+        "Issue Loan Agreement Package",
+        "Loan Administrator"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-P06",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "paraphrase"
+    ],
+    "paraphrase_of": "TC-V1-05",
+    "expected_status": "ok",
+    "status": "needs_clarification",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [
+      "ORDER_CONFLICT",
+      "UNANCHORED_EVENT"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-P07",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "single_actor",
+      "paraphrase"
+    ],
+    "paraphrase_of": "DEV-01",
+    "expected_status": "ok",
+    "status": "needs_clarification",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNKNOWN_ACTOR"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-P08",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "single_actor",
+      "paraphrase"
+    ],
+    "paraphrase_of": "DEV-01",
+    "expected_status": "ok",
+    "status": "needs_clarification",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [
+      "AMBIGUOUS_PRONOUN"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "engine_status": "needs_clarification"
+  },
+  {
+    "case_id": "DEV-P09",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "single_actor",
+      "paraphrase"
+    ],
+    "paraphrase_of": "DEV-01",
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Receive Returned Book",
+        "Librarian"
+      ],
+      [
+        "Inspect Book",
+        "Librarian"
+      ],
+      [
+        "Update Loan Record",
+        "Librarian"
+      ],
+      [
+        "Place Book",
+        "Librarian"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-P10",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "passive_voice",
+      "paraphrase"
+    ],
+    "paraphrase_of": "DEV-02",
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Book Appointment",
+        "Patient"
+      ],
+      [
+        "Confirm Booking",
+        "Receptionist"
+      ],
+      [
+        "Record Patient's Vital Signs",
+        "Nurse"
+      ],
+      [
+        "Examine Patient",
+        "Doctor"
+      ],
+      [
+        "Write Prescription",
+        "Doctor"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-P11",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "passive_voice",
+      "paraphrase"
+    ],
+    "paraphrase_of": "DEV-02",
+    "expected_status": "ok",
+    "status": "ok",
+    "status_match": true,
+    "produced_model": true,
+    "ambiguity_types": [],
+    "unsupported_kinds": [],
+    "steps": [
+      [
+        "Book Appointment",
+        "Patient"
+      ],
+      [
+        "Confirm Booking",
+        "Receptionist"
+      ],
+      [
+        "Record Patient's Vital Signs",
+        "Nurse"
+      ],
+      [
+        "Examine Patient",
+        "Doctor"
+      ],
+      [
+        "Write Prescription",
+        "Doctor"
+      ]
+    ],
+    "score": {
+      "task_precision": 1.0,
+      "task_recall": 1.0,
+      "task_f1": 1.0,
+      "actor_accuracy": 1.0,
+      "ordering_agreement": 1.0,
+      "exact_match": true,
+      "fatal_errors": [],
+      "major_errors": [],
+      "missing": [],
+      "extra": []
+    },
+    "engine_status": "ok"
+  },
+  {
+    "case_id": "DEV-P12",
+    "verification": "draft",
+    "scope": "p1",
+    "categories": [
+      "sequential",
+      "multi_actor",
+      "passive_voice",
+      "paraphrase"
+    ],
+    "paraphrase_of": "DEV-02",
+    "expected_status": "ok",
+    "status": "needs_clarification",
+    "status_match": false,
+    "produced_model": false,
+    "ambiguity_types": [
+      "UNANCHORED_EVENT"
+    ],
+    "unsupported_kinds": [],
+    "steps": null,
+    "engine_status": "needs_clarification"
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "id": "DEV-21",
+  "title": "Support Request (start trigger)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "trigger"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "When a new support request arrives, the service desk logs the request. A support engineer then analyses the request. The service desk informs the customer about the outcome.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Log Request",
+        "actor": "Service Desk"
+      },
+      {
+        "id": "T2",
+        "name": "Analyse Request",
+        "actor": "Support Engineer"
+      },
+      {
+        "id": "T3",
+        "name": "Inform Customer",
+        "actor": "Service Desk"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Support Request Arrived"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Customer Informed"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Log Support Request"
+      ],
+      "actors": [
+        "Service Desk"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Analyze Request"
+      ],
+      "actors": [
+        "Support Engineer"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Inform Customer about Outcome"
+      ],
+      "actors": [
+        "Service Desk"
+      ]
+    }
+  },
+  "label_aliases": {},
+  "notes": "'When a new support request arrives' is the start event, not a task: no one performs the arriving."
+}

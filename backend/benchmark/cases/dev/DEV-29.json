@@ -1,0 +1,25 @@
+{
+  "id": "DEV-29",
+  "title": "Parcel Handling (negated step)",
+  "split": "dev",
+  "categories": [
+    "ambiguous_text",
+    "negation"
+  ],
+  "source": "Authored for P1 Step 5 development set (negative / clarification)",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The clerk receives the parcel. The clerk does not open damaged parcels. The clerk stores the parcel.",
+  "expects_model": false,
+  "expected_status": "needs_clarification",
+  "expected_ambiguities": [
+    {
+      "type": "NEGATED_ACTIVITY",
+      "about": "'does not open damaged parcels' states what is not done and implies an unstated condition."
+    }
+  ]
+}

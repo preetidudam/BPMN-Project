@@ -1,0 +1,64 @@
+{
+  "_doc": "Verb knowledge used with the dependency parse. Entries are lemmas (lowercase). These lists constrain grammatical rules; none of them is used as a keyword search on its own.",
+  "control_verbs": {
+    "_doc": "Verb + infinitive complement ('decides to approve'): the activity is the complement verb.",
+    "lemmas": ["decide", "agree", "start", "begin", "continue", "try", "attempt", "plan", "proceed", "choose", "manage", "need", "want", "intend", "fail", "refuse"]
+  },
+  "light_verbs": {
+    "_doc": "Verbs whose meaning is carried by their object ('makes a decision', 'carries out an inspection'). The surface wording is kept as the task name.",
+    "lemmas": ["make", "carry", "perform", "conduct", "do", "undertake", "execute", "hold", "give", "take", "run"]
+  },
+  "state_verbs": {
+    "_doc": "Verbs describing states or properties, not activities ('the form contains the address').",
+    "lemmas": ["be", "have", "contain", "include", "consist", "comprise", "belong", "exist", "seem", "appear", "remain", "own", "cost", "weigh", "equal", "mean", "represent", "involve", "require", "depend"]
+  },
+  "communication_verbs": {
+    "_doc": "Handoff or communication to another party. A coordinated verb in this class is a separate task.",
+    "lemmas": ["send", "notify", "inform", "email", "mail", "forward", "hand", "deliver", "return", "reply", "respond", "communicate", "tell", "report", "publish", "share", "announce", "contact", "call", "transfer", "route", "escalate", "submit", "provide", "issue", "dispatch", "ship"]
+  },
+  "outcome_verbs": {
+    "_doc": "Verbs that state a decision outcome. A coordinated verb in this class is a separate task, and 'once/when' + outcome verb is a conditional cue.",
+    "lemmas": ["approve", "reject", "accept", "decline", "deny", "refuse", "grant", "authorize", "pass", "fail", "sign off"]
+  },
+  "activity_classes": {
+    "_doc": "Coordinated verbs are combined into one task only when both lemmas belong to the SAME class (plus the other conditions in the builder). Sharing an object is never sufficient.",
+    "assessment": ["review", "check", "inspect", "verify", "examine", "assess", "evaluate", "screen", "analyze", "analyse", "audit", "study", "test", "investigate"],
+    "classification": ["categorize", "categorise", "classify", "triage", "prioritize", "prioritise", "sort", "label", "tag"],
+    "diagnosis_and_repair": ["diagnose", "troubleshoot", "fix", "repair", "resolve", "correct", "debug"],
+    "documentation": ["record", "register", "log", "document", "note", "enter", "file", "archive", "catalog", "catalogue"],
+    "packaging": ["pack", "package", "wrap", "seal"],
+    "signing": ["sign", "date", "stamp", "initial", "countersign"],
+    "intake": ["receive", "collect", "pick", "obtain"],
+    "preparation": ["prepare", "draft", "write", "compose", "compile", "create"]
+  },
+  "nominalizations": {
+    "_doc": "Activity nouns and their verbs, for clauses such as 'Approval of the budget is obtained from the director'.",
+    "map": {
+      "approval": "approve",
+      "assessment": "assess",
+      "authorization": "authorize",
+      "authorisation": "authorize",
+      "calculation": "calculate",
+      "confirmation": "confirm",
+      "creation": "create",
+      "delivery": "deliver",
+      "evaluation": "evaluate",
+      "examination": "examine",
+      "inspection": "inspect",
+      "installation": "install",
+      "investigation": "investigate",
+      "notification": "notify",
+      "payment": "pay",
+      "preparation": "prepare",
+      "registration": "register",
+      "rejection": "reject",
+      "review": "review",
+      "shipment": "ship",
+      "signature": "sign",
+      "submission": "submit",
+      "validation": "validate",
+      "verification": "verify"
+    },
+    "carrier_verbs": ["obtain", "receive", "give", "grant", "perform", "conduct", "complete", "carry", "provide", "request"]
+  }
+}

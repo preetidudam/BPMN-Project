@@ -1,0 +1,174 @@
+{
+  "id": "TC-V1-07",
+  "title": "Customer Support Ticket Resolution Workflow",
+  "split": "frozen",
+  "categories": [
+    "xor",
+    "merge",
+    "multi_actor"
+  ],
+  "source": "V1_BPMN_BENCHMARK_SPECIFICATION.md TEST 7",
+  "verification": {
+    "status": "spec",
+    "by": "V1_BPMN_BENCHMARK_SPECIFICATION.md (frozen v1.0.0)",
+    "date": "2026-09-10",
+    "notes": "Gold transcribed from the specification's expected tasks, gateways and flows."
+  },
+  "text": "A customer creates a support ticket. A support agent categorizes and triages the ticket. If the ticket is a standard issue, the support agent resolves the ticket directly and emails the resolution to the customer. If the ticket is a complex technical issue, the support agent escalates the ticket to a tier-2 engineer. The tier-2 engineer diagnoses and fixes the issue, and then the support agent emails the resolution to the customer. Once the resolution email is sent, the ticket is closed and the process ends.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Create Support Ticket",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Categorize and Triage Ticket",
+        "actor": "Support Agent"
+      },
+      {
+        "id": "T3",
+        "name": "Resolve Ticket Directly",
+        "actor": "Support Agent"
+      },
+      {
+        "id": "T4",
+        "name": "Diagnose and Fix Issue",
+        "actor": "Tier-2 Engineer"
+      },
+      {
+        "id": "T5",
+        "name": "Email Resolution to Customer",
+        "actor": "Support Agent"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Ticket Closed"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR_SPLIT",
+        "type": "exclusive",
+        "condition": "Issue Complexity?"
+      },
+      {
+        "id": "GW_XOR_MERGE",
+        "type": "exclusive",
+        "condition": "Merge Resolution Paths"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR_SPLIT",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_SPLIT",
+        "to": "T3",
+        "label": "Standard"
+      },
+      {
+        "from": "GW_XOR_SPLIT",
+        "to": "T4",
+        "label": "Complex"
+      },
+      {
+        "from": "T3",
+        "to": "GW_XOR_MERGE",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "GW_XOR_MERGE",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_MERGE",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Triage Ticket",
+        "Categorize Ticket"
+      ],
+      "actors": [
+        "Support Agent"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Resolve Ticket"
+      ],
+      "actors": [
+        "Support Agent"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Fix Issue",
+        "Diagnose Issue"
+      ],
+      "actors": [
+        "Tier-2 Engineer"
+      ]
+    },
+    "T5": {
+      "aliases": [
+        "Email Resolution",
+        "Send Resolution Email"
+      ],
+      "actors": [
+        "Support Agent"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Standard": [
+      "Standard Issue",
+      "Tier-1"
+    ],
+    "Complex": [
+      "Complex Issue",
+      "Complex Technical Issue",
+      "Tier-2"
+    ]
+  },
+  "notes": "The spec's gold has no separate 'Escalate Ticket' task: escalation is the Complex branch itself. An extractor that adds an escalation task is scored with one extra task."
+}

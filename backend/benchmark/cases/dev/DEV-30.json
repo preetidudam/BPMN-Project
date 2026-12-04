@@ -1,0 +1,24 @@
+{
+  "id": "DEV-30",
+  "title": "Company Profile (not a process)",
+  "split": "dev",
+  "categories": [
+    "non_process"
+  ],
+  "source": "Authored for P1 Step 5 development set (negative / clarification)",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The company was founded in 1998 and employs 300 people. Its headquarters are located in Pune.",
+  "expects_model": false,
+  "expected_status": "no_process_found",
+  "expected_ambiguities": [
+    {
+      "type": "NO_PROCESS_FOUND",
+      "about": "The text describes facts about a company, not a sequence of activities."
+    }
+  ]
+}

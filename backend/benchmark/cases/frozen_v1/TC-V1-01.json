@@ -1,0 +1,118 @@
+{
+  "id": "TC-V1-01",
+  "title": "Simple Order Fulfillment Linear Process",
+  "split": "frozen",
+  "categories": [
+    "sequential",
+    "multi_actor"
+  ],
+  "source": "V1_BPMN_BENCHMARK_SPECIFICATION.md TEST 1",
+  "verification": {
+    "status": "spec",
+    "by": "V1_BPMN_BENCHMARK_SPECIFICATION.md (frozen v1.0.0)",
+    "date": "2026-09-10",
+    "notes": "Gold transcribed from the specification's expected tasks, gateways and flows."
+  },
+  "text": "A customer places an order on the web portal. The sales representative verifies the order details. Then, the warehouse employee packs the items. Finally, the courier delivers the package to the customer, and the process completes.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Place Order",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Verify Order Details",
+        "actor": "Sales Representative"
+      },
+      {
+        "id": "T3",
+        "name": "Pack Items",
+        "actor": "Warehouse Employee"
+      },
+      {
+        "id": "T4",
+        "name": "Deliver Package",
+        "actor": "Courier"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Order Placed"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Order Completed"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Place Order on Web Portal",
+        "Place Online Order"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Verify Order"
+      ],
+      "actors": [
+        "Sales Representative"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Pack Order"
+      ],
+      "actors": [
+        "Warehouse Employee"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Deliver Package to Customer"
+      ],
+      "actors": [
+        "Courier"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

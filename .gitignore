@@ -1,0 +1,9 @@
+﻿node_modules/
+__pycache__/
+.env
+venv/
+*.pyc
+dist/
+build/
+.DS_Store
+bpmn_users.db

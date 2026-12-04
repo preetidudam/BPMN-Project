@@ -1,0 +1,208 @@
+{
+  "id": "DEV-05",
+  "title": "Job Application Screening (nested decision in a branch)",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "nested_xor",
+    "multi_actor"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "A job applicant submits an application. The recruiter screens the application. If the applicant is qualified, the hiring manager interviews the applicant. If the interview is successful, HR sends a job offer. If the interview is unsuccessful, HR sends a rejection email. If the applicant is not qualified, the recruiter sends a rejection email. The process ends after the offer or the rejection is sent.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Application",
+        "actor": "Applicant"
+      },
+      {
+        "id": "T2",
+        "name": "Screen Application",
+        "actor": "Recruiter"
+      },
+      {
+        "id": "T3",
+        "name": "Interview Applicant",
+        "actor": "Hiring Manager"
+      },
+      {
+        "id": "T4",
+        "name": "Send Job Offer",
+        "actor": "HR"
+      },
+      {
+        "id": "T5",
+        "name": "Send Rejection Email",
+        "actor": "HR"
+      },
+      {
+        "id": "T6",
+        "name": "Send Rejection Email",
+        "actor": "Recruiter"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_OFFER",
+        "type": "end",
+        "name": "Offer Sent"
+      },
+      {
+        "id": "E_END_REJ_INT",
+        "type": "end",
+        "name": "Rejected After Interview"
+      },
+      {
+        "id": "E_END_REJ_SCR",
+        "type": "end",
+        "name": "Rejected at Screening"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_1",
+        "type": "exclusive",
+        "condition": "Is Applicant Qualified?"
+      },
+      {
+        "id": "GW_2",
+        "type": "exclusive",
+        "condition": "Is Interview Successful?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_1",
+        "label": null
+      },
+      {
+        "from": "GW_1",
+        "to": "T3",
+        "label": "Qualified"
+      },
+      {
+        "from": "T3",
+        "to": "GW_2",
+        "label": null
+      },
+      {
+        "from": "GW_2",
+        "to": "T4",
+        "label": "Successful"
+      },
+      {
+        "from": "GW_2",
+        "to": "T5",
+        "label": "Unsuccessful"
+      },
+      {
+        "from": "GW_1",
+        "to": "T6",
+        "label": "Not Qualified"
+      },
+      {
+        "from": "T4",
+        "to": "E_END_OFFER",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "E_END_REJ_INT",
+        "label": null
+      },
+      {
+        "from": "T6",
+        "to": "E_END_REJ_SCR",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Submit Job Application"
+      ],
+      "actors": [
+        "Applicant",
+        "Job Applicant"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Recruiter"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Conduct Interview"
+      ],
+      "actors": [
+        "Hiring Manager"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "HR"
+      ]
+    },
+    "T5": {
+      "aliases": [
+        "Send Rejection"
+      ],
+      "actors": [
+        "HR"
+      ]
+    },
+    "T6": {
+      "aliases": [
+        "Send Rejection"
+      ],
+      "actors": [
+        "Recruiter"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Qualified": [
+      "Yes"
+    ],
+    "Not Qualified": [
+      "No",
+      "Unqualified"
+    ],
+    "Successful": [
+      "Yes"
+    ],
+    "Unsuccessful": [
+      "No",
+      "Not Successful"
+    ]
+  },
+  "notes": "The 'not qualified' branch is stated after the nested decision, so branch scope must be resolved across sentences."
+}

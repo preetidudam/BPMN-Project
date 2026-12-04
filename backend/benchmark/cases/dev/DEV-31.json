@@ -1,0 +1,25 @@
+{
+  "id": "DEV-31",
+  "title": "Document Archiving (unanchored event)",
+  "split": "dev",
+  "categories": [
+    "ambiguous_text",
+    "ordering"
+  ],
+  "source": "Authored for P1 Step 5 development set (negative / clarification)",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The clerk scans the documents. After the payment is confirmed, the clerk archives the documents.",
+  "expects_model": false,
+  "expected_status": "needs_clarification",
+  "expected_ambiguities": [
+    {
+      "type": "UNANCHORED_EVENT",
+      "about": "'After the payment is confirmed' refers to an event that is not described as a step."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "DEV-32",
+  "title": "Complaint Follow-up (timer)",
+  "split": "dev",
+  "categories": [
+    "out_of_scope"
+  ],
+  "source": "Authored for P1 Step 5 development set (negative / clarification)",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The agent records the complaint. The agent waits two days for the customer's reply. The agent closes the complaint.",
+  "expects_model": false,
+  "expected_status": "out_of_scope",
+  "expected_ambiguities": [
+    {
+      "type": "OUT_OF_SCOPE_CONSTRUCT",
+      "about": "'waits two days' is a timer, outside the supported BPMN subset."
+    }
+  ]
+}

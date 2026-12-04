@@ -1,0 +1,37 @@
+{
+  "id": "DEV-12",
+  "title": "Complaint Escalation (timer and missing branch)",
+  "split": "dev",
+  "categories": [
+    "ambiguous_text",
+    "out_of_scope"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "The customer service agent receives a complaint. The agent forwards the complaint to the responsible department, and they investigate it. If the department cannot resolve the complaint within five days, the case is escalated.",
+  "expects_model": false,
+  "expected_ambiguities": [
+    {
+      "type": "OUT_OF_SCOPE_CONSTRUCT",
+      "about": "'within five days' is a timer condition; timer events are outside the V1 subset."
+    },
+    {
+      "type": "UNKNOWN_ACTOR",
+      "about": "'the case is escalated' does not say who escalates it or to whom."
+    },
+    {
+      "type": "MISSING_ELSE_BRANCH",
+      "about": "The path for a complaint resolved within five days is not described."
+    },
+    {
+      "type": "UNDEFINED_END",
+      "about": "The text does not say how or when the process ends."
+    }
+  ],
+  "notes": "'they' refers to the department; an engine may resolve it, but the other ambiguities must still be reported."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "DEV-25",
+  "title": "Claim Assessment (agentless passive among named actors)",
+  "split": "dev",
+  "categories": [
+    "ambiguous_text",
+    "passive_voice"
+  ],
+  "source": "Authored for P1 Step 5 development set (negative / clarification)",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The customer submits a claim. The claim is assessed. The claims officer pays the compensation.",
+  "expects_model": false,
+  "expected_status": "needs_clarification",
+  "expected_ambiguities": [
+    {
+      "type": "UNKNOWN_ACTOR",
+      "about": "'The claim is assessed' does not say who assesses it, although other actors are named."
+    }
+  ]
+}

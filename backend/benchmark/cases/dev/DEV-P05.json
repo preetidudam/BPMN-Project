@@ -1,0 +1,138 @@
+{
+  "id": "DEV-P05",
+  "title": "Paraphrase of TC-V1-05: Cross-Departmental Commercial Loan Application",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "paraphrase"
+  ],
+  "source": "Paraphrase of TC-V1-05 (P1 Step 5)",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "Steps:\n1. The customer submits a commercial loan application.\n2. The loan intake officer reviews the documentation for completeness.\n3. The credit analyst assesses the financial risk profile.\n4. The branch manager makes the final lending decision.\n5. The loan administrator issues the loan agreement package to the customer.",
+  "expects_model": true,
+  "paraphrase_of": "TC-V1-05",
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Loan Application",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Review Documentation",
+        "actor": "Loan Intake Officer"
+      },
+      {
+        "id": "T3",
+        "name": "Assess Financial Risk Profile",
+        "actor": "Credit Analyst"
+      },
+      {
+        "id": "T4",
+        "name": "Make Lending Decision",
+        "actor": "Branch Manager"
+      },
+      {
+        "id": "T5",
+        "name": "Issue Loan Agreement Package",
+        "actor": "Loan Administrator"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Loan Package Issued"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Submit Commercial Loan Application"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Review Documentation for Completeness"
+      ],
+      "actors": [
+        "Loan Intake Officer"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Assess Risk Profile"
+      ],
+      "actors": [
+        "Credit Analyst"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Make Final Lending Decision"
+      ],
+      "actors": [
+        "Branch Manager"
+      ]
+    },
+    "T5": {
+      "aliases": [
+        "Issue Loan Agreement"
+      ],
+      "actors": [
+        "Loan Administrator"
+      ]
+    }
+  },
+  "label_aliases": {},
+  "notes": "Heading plus numbered list."
+}

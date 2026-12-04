@@ -1,0 +1,185 @@
+{
+  "id": "SAMPLE-03",
+  "title": "Mortgage Loan Application",
+  "split": "sample",
+  "categories": [
+    "xor",
+    "multi_actor"
+  ],
+  "source": "frontend/src/samples.js ('loan_application')",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "An applicant submits a mortgage application. The loan officer checks the credit rating. If the credit score exceeds 700, the risk team assesses property collateral and the underwriting team approves the loan. If the credit score is 700 or below, the loan officer rejects the application and sends a denial notice to the applicant.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Mortgage Application",
+        "actor": "Applicant"
+      },
+      {
+        "id": "T2",
+        "name": "Check Credit Rating",
+        "actor": "Loan Officer"
+      },
+      {
+        "id": "T3",
+        "name": "Assess Property Collateral",
+        "actor": "Risk Team"
+      },
+      {
+        "id": "T4",
+        "name": "Approve Loan",
+        "actor": "Underwriting Team"
+      },
+      {
+        "id": "T5",
+        "name": "Reject Application",
+        "actor": "Loan Officer"
+      },
+      {
+        "id": "T6",
+        "name": "Send Denial Notice",
+        "actor": "Loan Officer"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_APP",
+        "type": "end",
+        "name": "Loan Approved"
+      },
+      {
+        "id": "E_END_REJ",
+        "type": "end",
+        "name": "Application Rejected"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR",
+        "type": "exclusive",
+        "condition": "Credit Score Exceeds 700?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T3",
+        "label": "Credit Score > 700"
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END_APP",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T5",
+        "label": "Credit Score <= 700"
+      },
+      {
+        "from": "T5",
+        "to": "T6",
+        "label": null
+      },
+      {
+        "from": "T6",
+        "to": "E_END_REJ",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Submit Application"
+      ],
+      "actors": [
+        "Applicant"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Check Credit Score"
+      ],
+      "actors": [
+        "Loan Officer"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Assess Collateral"
+      ],
+      "actors": [
+        "Risk Team"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "Underwriting Team"
+      ]
+    },
+    "T5": {
+      "aliases": [
+        "Reject Mortgage Application"
+      ],
+      "actors": [
+        "Loan Officer"
+      ]
+    },
+    "T6": {
+      "aliases": [
+        "Send Denial Notice to Applicant"
+      ],
+      "actors": [
+        "Loan Officer"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Credit Score > 700": [
+      "Exceeds 700",
+      "Above 700",
+      "Yes",
+      "Score Exceeds 700"
+    ],
+    "Credit Score <= 700": [
+      "700 or Below",
+      "No",
+      "Score 700 or Below",
+      "At or Below 700"
+    ]
+  }
+}

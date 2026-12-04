@@ -1,0 +1,83 @@
+{
+  "id": "DEV-C17",
+  "title": "Deadline Announcement (control)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "false_positive_control"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The administrator sets the submission deadline. The coordinator announces the deadline to the team.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Set Submission Deadline",
+        "actor": "Administrator"
+      },
+      {
+        "id": "T2",
+        "name": "Announce Deadline",
+        "actor": "Coordinator"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Deadline Announced"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Set Deadline"
+      ],
+      "actors": [
+        "Administrator"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Announce Deadline to Team"
+      ],
+      "actors": [
+        "Coordinator"
+      ]
+    }
+  },
+  "label_aliases": {},
+  "notes": "'deadline' is the object of the activities, not a timer."
+}

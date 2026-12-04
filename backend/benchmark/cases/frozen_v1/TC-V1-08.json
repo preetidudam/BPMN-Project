@@ -1,0 +1,162 @@
+{
+  "id": "TC-V1-08",
+  "title": "Multi-Departmental Account Opening Verification",
+  "split": "frozen",
+  "categories": [
+    "parallel",
+    "multi_actor"
+  ],
+  "source": "V1_BPMN_BENCHMARK_SPECIFICATION.md TEST 8",
+  "verification": {
+    "status": "spec",
+    "by": "V1_BPMN_BENCHMARK_SPECIFICATION.md (frozen v1.0.0)",
+    "date": "2026-09-10",
+    "notes": "Gold transcribed from the specification's expected tasks, gateways and flows."
+  },
+  "text": "A client submits an account opening request. Once received, the compliance team conducts anti-money laundering checks while the risk department performs credit background verification concurrently. Both the compliance check and the risk verification must be completed before the operations manager approves the account creation. Finally, the customer support specialist sends welcome credentials to the client, and the process completes.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Account Opening Request",
+        "actor": "Client"
+      },
+      {
+        "id": "T2",
+        "name": "Conduct AML Checks",
+        "actor": "Compliance Team"
+      },
+      {
+        "id": "T3",
+        "name": "Perform Credit Background Verification",
+        "actor": "Risk Department"
+      },
+      {
+        "id": "T4",
+        "name": "Approve Account Creation",
+        "actor": "Operations Manager"
+      },
+      {
+        "id": "T5",
+        "name": "Send Welcome Credentials",
+        "actor": "Customer Support Specialist"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Account Opened"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_AND_SPLIT",
+        "type": "parallel",
+        "condition": "Parallel Checks"
+      },
+      {
+        "id": "GW_AND_JOIN",
+        "type": "parallel",
+        "condition": "Synchronize Checks"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "GW_AND_SPLIT",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "GW_AND_JOIN",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Submit Account Request"
+      ],
+      "actors": [
+        "Client"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Conduct Anti-Money Laundering Checks",
+        "Perform AML Check"
+      ],
+      "actors": [
+        "Compliance Team"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Perform Risk Verification"
+      ],
+      "actors": [
+        "Risk Department"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Approve Account"
+      ],
+      "actors": [
+        "Operations Manager"
+      ]
+    },
+    "T5": {
+      "aliases": [
+        "Send Credentials"
+      ],
+      "actors": [
+        "Customer Support Specialist"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

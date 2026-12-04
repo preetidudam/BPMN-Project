@@ -1,0 +1,127 @@
+{
+  "id": "DEV-C08",
+  "title": "Permit Application Completeness",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "implicit_condition",
+    "multi_actor",
+    "incomplete_application"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The applicant submits a permit application. Incomplete applications are returned to the applicant by the clerk. The planning officer evaluates complete applications.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Permit Application",
+        "actor": "Applicant"
+      },
+      {
+        "id": "T2",
+        "name": "Return Application",
+        "actor": "Clerk"
+      },
+      {
+        "id": "T3",
+        "name": "Evaluate Application",
+        "actor": "Planning Officer"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_R",
+        "type": "end",
+        "name": "Application Returned"
+      },
+      {
+        "id": "E_END_E",
+        "type": "end",
+        "name": "Application Evaluated"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW",
+        "type": "exclusive",
+        "condition": "Is Application Complete?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "GW",
+        "label": null
+      },
+      {
+        "from": "GW",
+        "to": "T2",
+        "label": "Incomplete"
+      },
+      {
+        "from": "GW",
+        "to": "T3",
+        "label": "Complete"
+      },
+      {
+        "from": "T2",
+        "to": "E_END_R",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END_E",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Submit Application"
+      ],
+      "actors": [
+        "Applicant"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Return Application to Applicant"
+      ],
+      "actors": [
+        "Clerk"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Planning Officer"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Incomplete": [
+      "No"
+    ],
+    "Complete": [
+      "Yes"
+    ]
+  }
+}

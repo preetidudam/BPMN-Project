@@ -1,0 +1,144 @@
+{
+  "id": "DEV-C10",
+  "title": "Caller Verification",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "implicit_condition",
+    "multi_actor",
+    "customer_verification"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The customer calls the bank. The agent verifies the caller's identity. Unverified callers are transferred to the security team by the agent. The agent resets the password for verified callers.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Call Bank",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Verify Caller's Identity",
+        "actor": "Agent"
+      },
+      {
+        "id": "T3",
+        "name": "Transfer Caller to Security Team",
+        "actor": "Agent"
+      },
+      {
+        "id": "T4",
+        "name": "Reset Password",
+        "actor": "Agent"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_T",
+        "type": "end",
+        "name": "Caller Transferred"
+      },
+      {
+        "id": "E_END_R",
+        "type": "end",
+        "name": "Password Reset"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW",
+        "type": "exclusive",
+        "condition": "Is Caller Verified?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW",
+        "label": null
+      },
+      {
+        "from": "GW",
+        "to": "T3",
+        "label": "Unverified"
+      },
+      {
+        "from": "GW",
+        "to": "T4",
+        "label": "Verified"
+      },
+      {
+        "from": "T3",
+        "to": "E_END_T",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END_R",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Verify Identity"
+      ],
+      "actors": [
+        "Agent"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Transfer Caller"
+      ],
+      "actors": [
+        "Agent"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "Agent"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Unverified": [
+      "No",
+      "Not Verified"
+    ],
+    "Verified": [
+      "Yes"
+    ]
+  }
+}

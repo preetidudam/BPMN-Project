@@ -1,0 +1,132 @@
+{
+  "id": "DEV-C05",
+  "title": "Loyalty Discount Eligibility",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "implicit_condition",
+    "multi_actor",
+    "eligibility"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "A customer requests a loyalty discount. The cashier grants the discount to customers with a gold membership. The cashier completes the sale.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Request Loyalty Discount",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Grant Discount",
+        "actor": "Cashier"
+      },
+      {
+        "id": "T3",
+        "name": "Complete Sale",
+        "actor": "Cashier"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Sale Completed"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW",
+        "type": "exclusive",
+        "condition": "Gold Membership?"
+      },
+      {
+        "id": "GW_M",
+        "type": "exclusive",
+        "condition": "Merge"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "GW",
+        "label": null
+      },
+      {
+        "from": "GW",
+        "to": "T2",
+        "label": "Gold Membership"
+      },
+      {
+        "from": "GW",
+        "to": "GW_M",
+        "label": "No Gold Membership"
+      },
+      {
+        "from": "T2",
+        "to": "GW_M",
+        "label": null
+      },
+      {
+        "from": "GW_M",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Request Discount"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Cashier"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Cashier"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Gold Membership": [
+      "Yes"
+    ],
+    "No Gold Membership": [
+      "No",
+      "Otherwise"
+    ]
+  },
+  "notes": "Condition expressed only by the restrictive phrase 'to customers with a gold membership'."
+}

@@ -1,0 +1,99 @@
+{
+  "id": "DEV-14",
+  "title": "Quarterly Forecast (alias reference)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "alias"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The regional sales manager prepares the quarterly forecast. The finance controller reviews the forecast. The manager then presents the forecast to the board.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Prepare Quarterly Forecast",
+        "actor": "Regional Sales Manager"
+      },
+      {
+        "id": "T2",
+        "name": "Review Forecast",
+        "actor": "Finance Controller"
+      },
+      {
+        "id": "T3",
+        "name": "Present Forecast",
+        "actor": "Regional Sales Manager"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Forecast Presented"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Prepare Forecast"
+      ],
+      "actors": [
+        "Regional Sales Manager"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Finance Controller"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Present Forecast to Board"
+      ],
+      "actors": [
+        "Regional Sales Manager"
+      ]
+    }
+  },
+  "label_aliases": {},
+  "notes": "'The manager' can only refer to the regional sales manager (the other actor is a controller)."
+}

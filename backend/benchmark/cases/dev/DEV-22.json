@@ -1,0 +1,113 @@
+{
+  "id": "DEV-22",
+  "title": "Online Checkout (numbered list, system actor)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "numbered_list",
+    "system_actor"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "1. The customer enters the delivery address.\n2. The system calculates the shipping cost.\n3. The customer confirms the order.\n4. The system sends a confirmation email.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Enter Delivery Address",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Calculate Shipping Cost",
+        "actor": "System"
+      },
+      {
+        "id": "T3",
+        "name": "Confirm Order",
+        "actor": "Customer"
+      },
+      {
+        "id": "T4",
+        "name": "Send Confirmation Email",
+        "actor": "System"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Confirmation Sent"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Enter Address"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "System"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "System"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

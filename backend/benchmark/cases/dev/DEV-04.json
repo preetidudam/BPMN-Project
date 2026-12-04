@@ -1,0 +1,225 @@
+{
+  "id": "DEV-04",
+  "title": "Purchase Approval Thresholds (else-if chain)",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "nested_xor",
+    "merge",
+    "multi_actor"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "A purchase request is submitted by an employee. The finance assistant checks the request amount. If the amount is below 1,000 dollars, the finance assistant approves the request. Otherwise, if the amount is below 10,000 dollars, the finance manager approves the request. Otherwise, the chief financial officer approves the request. After approval, the finance assistant issues the purchase order and the process ends.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Purchase Request",
+        "actor": "Employee"
+      },
+      {
+        "id": "T2",
+        "name": "Check Request Amount",
+        "actor": "Finance Assistant"
+      },
+      {
+        "id": "T3",
+        "name": "Approve Request",
+        "actor": "Finance Assistant"
+      },
+      {
+        "id": "T4",
+        "name": "Approve Request",
+        "actor": "Finance Manager"
+      },
+      {
+        "id": "T5",
+        "name": "Approve Request",
+        "actor": "Chief Financial Officer"
+      },
+      {
+        "id": "T6",
+        "name": "Issue Purchase Order",
+        "actor": "Finance Assistant"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Purchase Order Issued"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_1",
+        "type": "exclusive",
+        "condition": "Amount Below 1,000?"
+      },
+      {
+        "id": "GW_2",
+        "type": "exclusive",
+        "condition": "Amount Below 10,000?"
+      },
+      {
+        "id": "GW_M2",
+        "type": "exclusive",
+        "condition": "Merge Upper Approvals"
+      },
+      {
+        "id": "GW_M1",
+        "type": "exclusive",
+        "condition": "Merge Approvals"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_1",
+        "label": null
+      },
+      {
+        "from": "GW_1",
+        "to": "T3",
+        "label": "Below 1,000"
+      },
+      {
+        "from": "GW_1",
+        "to": "GW_2",
+        "label": "1,000 or More"
+      },
+      {
+        "from": "GW_2",
+        "to": "T4",
+        "label": "Below 10,000"
+      },
+      {
+        "from": "GW_2",
+        "to": "T5",
+        "label": "10,000 or More"
+      },
+      {
+        "from": "T4",
+        "to": "GW_M2",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "GW_M2",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "GW_M1",
+        "label": null
+      },
+      {
+        "from": "GW_M2",
+        "to": "GW_M1",
+        "label": null
+      },
+      {
+        "from": "GW_M1",
+        "to": "T6",
+        "label": null
+      },
+      {
+        "from": "T6",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Employee"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Check Amount"
+      ],
+      "actors": [
+        "Finance Assistant"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Approve Purchase Request"
+      ],
+      "actors": [
+        "Finance Assistant"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Approve Purchase Request"
+      ],
+      "actors": [
+        "Finance Manager"
+      ]
+    },
+    "T5": {
+      "aliases": [
+        "Approve Purchase Request"
+      ],
+      "actors": [
+        "Chief Financial Officer",
+        "CFO"
+      ]
+    },
+    "T6": {
+      "aliases": [],
+      "actors": [
+        "Finance Assistant"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Below 1,000": [
+      "Yes",
+      "Under 1,000",
+      "< 1,000"
+    ],
+    "1,000 or More": [
+      "No",
+      "Otherwise",
+      ">= 1,000"
+    ],
+    "Below 10,000": [
+      "Yes",
+      "Under 10,000",
+      "< 10,000"
+    ],
+    "10,000 or More": [
+      "No",
+      "Otherwise",
+      ">= 10,000"
+    ]
+  },
+  "notes": "Three tasks share the name 'Approve Request'; they are distinguished by actor. A single three-way exclusive gateway is behaviourally equivalent and scores the same at task level."
+}

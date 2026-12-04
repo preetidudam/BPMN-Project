@@ -1,0 +1,146 @@
+{
+  "id": "TC-V1-04",
+  "title": "Document Quality Review and Revision Loop",
+  "split": "frozen",
+  "categories": [
+    "loop",
+    "xor",
+    "multi_actor"
+  ],
+  "source": "V1_BPMN_BENCHMARK_SPECIFICATION.md TEST 4",
+  "verification": {
+    "status": "spec",
+    "by": "V1_BPMN_BENCHMARK_SPECIFICATION.md (frozen v1.0.0)",
+    "date": "2026-09-10",
+    "notes": "Gold transcribed from the specification's expected tasks, gateways and flows."
+  },
+  "text": "An author drafts a technical report. A senior editor reviews the draft. If revisions are required, the author updates the report and resubmits it for review. This review and revision cycle repeats until the editor approves the draft. Once approved, the editor publishes the report and the process concludes.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Draft Technical Report",
+        "actor": "Author"
+      },
+      {
+        "id": "T2",
+        "name": "Review Report Draft",
+        "actor": "Senior Editor"
+      },
+      {
+        "id": "T3",
+        "name": "Update Report",
+        "actor": "Author"
+      },
+      {
+        "id": "T4",
+        "name": "Publish Report",
+        "actor": "Senior Editor"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Report Published"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR",
+        "type": "exclusive",
+        "condition": "Is Draft Approved?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T3",
+        "label": "Revisions Required"
+      },
+      {
+        "from": "T3",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T4",
+        "label": "Approved"
+      },
+      {
+        "from": "T4",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Draft Report"
+      ],
+      "actors": [
+        "Author"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Review Draft",
+        "Review Report"
+      ],
+      "actors": [
+        "Senior Editor",
+        "Editor"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Update and Resubmit Report",
+        "Revise Report"
+      ],
+      "actors": [
+        "Author"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "Senior Editor",
+        "Editor"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Revisions Required": [
+      "No",
+      "Not Approved",
+      "Revisions Needed",
+      "Revise"
+    ],
+    "Approved": [
+      "Yes"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "DEV-C12",
+  "title": "Resident Parking Permit",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "implicit_condition",
+    "multi_actor",
+    "eligibility"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The citizen applies for a parking permit. The clerk issues permits to district residents only. The clerk files the application.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Apply for Parking Permit",
+        "actor": "Citizen"
+      },
+      {
+        "id": "T2",
+        "name": "Issue Permit",
+        "actor": "Clerk"
+      },
+      {
+        "id": "T3",
+        "name": "File Application",
+        "actor": "Clerk"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Application Filed"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW",
+        "type": "exclusive",
+        "condition": "Is Citizen a District Resident?"
+      },
+      {
+        "id": "GW_M",
+        "type": "exclusive",
+        "condition": "Merge"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "GW",
+        "label": null
+      },
+      {
+        "from": "GW",
+        "to": "T2",
+        "label": "Resident"
+      },
+      {
+        "from": "GW",
+        "to": "GW_M",
+        "label": "Not Resident"
+      },
+      {
+        "from": "T2",
+        "to": "GW_M",
+        "label": null
+      },
+      {
+        "from": "GW_M",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Apply for Permit"
+      ],
+      "actors": [
+        "Citizen"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Clerk"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Clerk"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Resident": [
+      "Yes"
+    ],
+    "Not Resident": [
+      "No",
+      "Otherwise"
+    ]
+  },
+  "notes": "Condition expressed only by 'only'."
+}

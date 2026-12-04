@@ -1,0 +1,198 @@
+{
+  "id": "TC-V1-06",
+  "title": "Vendor Registration Compliance Check and Approval",
+  "split": "frozen",
+  "categories": [
+    "loop",
+    "xor",
+    "multi_actor"
+  ],
+  "source": "V1_BPMN_BENCHMARK_SPECIFICATION.md TEST 6",
+  "verification": {
+    "status": "spec",
+    "by": "V1_BPMN_BENCHMARK_SPECIFICATION.md (frozen v1.0.0)",
+    "date": "2026-09-10",
+    "notes": "Gold transcribed from the specification's expected tasks, gateways and flows."
+  },
+  "text": "A vendor submits a registration application. A compliance officer verifies the compliance documents. If documents are missing or invalid, the compliance officer requests updated documents from the vendor, and the officer verifies the updated documents again. Once the documentation is verified as complete, the procurement manager evaluates the application. If approved, the procurement manager activates the vendor account. If rejected, the procurement manager sends an application rejection letter. The process terminates after account activation or rejection notification.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Registration Application",
+        "actor": "Vendor"
+      },
+      {
+        "id": "T2",
+        "name": "Verify Compliance Documents",
+        "actor": "Compliance Officer"
+      },
+      {
+        "id": "T3",
+        "name": "Request Updated Documents",
+        "actor": "Compliance Officer"
+      },
+      {
+        "id": "T4",
+        "name": "Evaluate Application",
+        "actor": "Procurement Manager"
+      },
+      {
+        "id": "T5",
+        "name": "Activate Vendor Account",
+        "actor": "Procurement Manager"
+      },
+      {
+        "id": "T6",
+        "name": "Send Rejection Letter",
+        "actor": "Procurement Manager"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_ACT",
+        "type": "end",
+        "name": "Vendor Account Activated"
+      },
+      {
+        "id": "E_END_REJ",
+        "type": "end",
+        "name": "Vendor Rejected"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR_1",
+        "type": "exclusive",
+        "condition": "Are Documents Complete?"
+      },
+      {
+        "id": "GW_XOR_2",
+        "type": "exclusive",
+        "condition": "Is Application Approved?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR_1",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_1",
+        "to": "T3",
+        "label": "Missing/Invalid"
+      },
+      {
+        "from": "T3",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_1",
+        "to": "T4",
+        "label": "Complete"
+      },
+      {
+        "from": "T4",
+        "to": "GW_XOR_2",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_2",
+        "to": "T5",
+        "label": "Approved"
+      },
+      {
+        "from": "GW_XOR_2",
+        "to": "T6",
+        "label": "Rejected"
+      },
+      {
+        "from": "T5",
+        "to": "E_END_ACT",
+        "label": null
+      },
+      {
+        "from": "T6",
+        "to": "E_END_REJ",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Vendor"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Verify Documents"
+      ],
+      "actors": [
+        "Compliance Officer"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Compliance Officer"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "Procurement Manager"
+      ]
+    },
+    "T5": {
+      "aliases": [],
+      "actors": [
+        "Procurement Manager"
+      ]
+    },
+    "T6": {
+      "aliases": [
+        "Send Application Rejection Letter"
+      ],
+      "actors": [
+        "Procurement Manager"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Missing/Invalid": [
+      "Missing or Invalid",
+      "Incomplete",
+      "No"
+    ],
+    "Complete": [
+      "Complete and Valid",
+      "Yes"
+    ],
+    "Approved": [
+      "Yes"
+    ],
+    "Rejected": [
+      "No"
+    ]
+  }
+}

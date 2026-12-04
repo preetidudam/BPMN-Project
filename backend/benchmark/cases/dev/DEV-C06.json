@@ -1,0 +1,128 @@
+{
+  "id": "DEV-C06",
+  "title": "Renewal Deadline",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "implicit_condition",
+    "multi_actor",
+    "deadline"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The tenant submits the renewal form. Forms received after the 15th of the month are rejected by the leasing office. The leasing office processes all other forms.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Renewal Form",
+        "actor": "Tenant"
+      },
+      {
+        "id": "T2",
+        "name": "Reject Form",
+        "actor": "Leasing Office"
+      },
+      {
+        "id": "T3",
+        "name": "Process Form",
+        "actor": "Leasing Office"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_R",
+        "type": "end",
+        "name": "Form Rejected"
+      },
+      {
+        "id": "E_END_P",
+        "type": "end",
+        "name": "Form Processed"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW",
+        "type": "exclusive",
+        "condition": "Received After the 15th?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "GW",
+        "label": null
+      },
+      {
+        "from": "GW",
+        "to": "T2",
+        "label": "After the 15th"
+      },
+      {
+        "from": "GW",
+        "to": "T3",
+        "label": "On Time"
+      },
+      {
+        "from": "T2",
+        "to": "E_END_R",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END_P",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Tenant"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Reject Late Form"
+      ],
+      "actors": [
+        "Leasing Office"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Leasing Office"
+      ]
+    }
+  },
+  "label_aliases": {
+    "After the 15th": [
+      "Late",
+      "Yes"
+    ],
+    "On Time": [
+      "No",
+      "Otherwise"
+    ]
+  },
+  "notes": "A date check is a decision, not a timer event."
+}

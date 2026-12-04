@@ -1,0 +1,113 @@
+{
+  "id": "DEV-13",
+  "title": "Invoice Processing (mixed active/passive voice)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "passive_voice"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "A supplier submits an invoice through the supplier portal. The invoice is validated by the accounts payable system. The accounts payable clerk then matches the invoice with the purchase order. Finally, the payment is released by the finance manager.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Invoice",
+        "actor": "Supplier"
+      },
+      {
+        "id": "T2",
+        "name": "Validate Invoice",
+        "actor": "Accounts Payable System"
+      },
+      {
+        "id": "T3",
+        "name": "Match Invoice with Purchase Order",
+        "actor": "Accounts Payable Clerk"
+      },
+      {
+        "id": "T4",
+        "name": "Release Payment",
+        "actor": "Finance Manager"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Payment Released"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Supplier"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Accounts Payable System",
+        "System"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Match Invoice"
+      ],
+      "actors": [
+        "Accounts Payable Clerk"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "Finance Manager"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

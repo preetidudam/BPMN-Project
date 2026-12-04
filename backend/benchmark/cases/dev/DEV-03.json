@@ -1,0 +1,173 @@
+{
+  "id": "DEV-03",
+  "title": "Product Return with Explicit Merge",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "merge",
+    "multi_actor"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "A customer submits a product return request. The returns clerk inspects the returned product. If the product is undamaged, the clerk issues a full refund. Otherwise, the clerk issues a partial refund. In both cases, the clerk updates the inventory system and the process ends.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Return Request",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Inspect Returned Product",
+        "actor": "Returns Clerk"
+      },
+      {
+        "id": "T3",
+        "name": "Issue Full Refund",
+        "actor": "Returns Clerk"
+      },
+      {
+        "id": "T4",
+        "name": "Issue Partial Refund",
+        "actor": "Returns Clerk"
+      },
+      {
+        "id": "T5",
+        "name": "Update Inventory System",
+        "actor": "Returns Clerk"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Return Processed"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR",
+        "type": "exclusive",
+        "condition": "Is Product Undamaged?"
+      },
+      {
+        "id": "GW_MERGE",
+        "type": "exclusive",
+        "condition": "Merge Refund Paths"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T3",
+        "label": "Undamaged"
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T4",
+        "label": "Damaged"
+      },
+      {
+        "from": "T3",
+        "to": "GW_MERGE",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "GW_MERGE",
+        "label": null
+      },
+      {
+        "from": "GW_MERGE",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Submit Product Return Request"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Inspect Product"
+      ],
+      "actors": [
+        "Returns Clerk",
+        "Clerk"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Returns Clerk",
+        "Clerk"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "Returns Clerk",
+        "Clerk"
+      ]
+    },
+    "T5": {
+      "aliases": [
+        "Update Inventory"
+      ],
+      "actors": [
+        "Returns Clerk",
+        "Clerk"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Undamaged": [
+      "Yes",
+      "Product Undamaged"
+    ],
+    "Damaged": [
+      "No",
+      "Otherwise",
+      "Product Damaged"
+    ]
+  },
+  "notes": "'The clerk' refers back to 'the returns clerk' (same lane)."
+}

@@ -1,0 +1,127 @@
+{
+  "id": "DEV-C09",
+  "title": "Warranty Claim Receipt",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "implicit_condition",
+    "multi_actor",
+    "incomplete_application"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The customer sends the warranty claim. Claims without a receipt are declined by the service agent. The technician repairs the device.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Send Warranty Claim",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Decline Claim",
+        "actor": "Service Agent"
+      },
+      {
+        "id": "T3",
+        "name": "Repair Device",
+        "actor": "Technician"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_D",
+        "type": "end",
+        "name": "Claim Declined"
+      },
+      {
+        "id": "E_END_R",
+        "type": "end",
+        "name": "Device Repaired"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW",
+        "type": "exclusive",
+        "condition": "Receipt Provided?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "GW",
+        "label": null
+      },
+      {
+        "from": "GW",
+        "to": "T2",
+        "label": "No Receipt"
+      },
+      {
+        "from": "GW",
+        "to": "T3",
+        "label": "Receipt Provided"
+      },
+      {
+        "from": "T2",
+        "to": "E_END_D",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END_R",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Submit Warranty Claim"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Service Agent"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Technician"
+      ]
+    }
+  },
+  "label_aliases": {
+    "No Receipt": [
+      "No",
+      "Without Receipt"
+    ],
+    "Receipt Provided": [
+      "Yes",
+      "With Receipt"
+    ]
+  }
+}

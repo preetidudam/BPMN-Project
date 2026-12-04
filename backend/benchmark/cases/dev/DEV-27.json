@@ -1,0 +1,25 @@
+{
+  "id": "DEV-27",
+  "title": "Agreement Signature (ambiguous reference)",
+  "split": "dev",
+  "categories": [
+    "ambiguous_text",
+    "alias"
+  ],
+  "source": "Authored for P1 Step 5 development set (negative / clarification)",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The finance officer checks the budget. The legal officer checks the contract. The officer then signs the agreement.",
+  "expects_model": false,
+  "expected_status": "needs_clarification",
+  "expected_ambiguities": [
+    {
+      "type": "AMBIGUOUS_REFERENCE",
+      "about": "'The officer' could be the finance officer or the legal officer."
+    }
+  ]
+}

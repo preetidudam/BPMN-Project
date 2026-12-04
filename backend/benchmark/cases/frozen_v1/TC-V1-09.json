@@ -1,0 +1,289 @@
+{
+  "id": "TC-V1-09",
+  "title": "End-to-End Procurement, Multi-Party Approval, and Quality Inspection",
+  "split": "frozen",
+  "categories": [
+    "xor",
+    "parallel",
+    "loop",
+    "multi_actor",
+    "combined"
+  ],
+  "source": "V1_BPMN_BENCHMARK_SPECIFICATION.md TEST 9",
+  "verification": {
+    "status": "spec",
+    "by": "V1_BPMN_BENCHMARK_SPECIFICATION.md (frozen v1.0.0)",
+    "date": "2026-09-10",
+    "notes": "Gold transcribed from the specification's expected tasks, gateways and flows."
+  },
+  "text": "An employee creates a purchase requisition. The department supervisor reviews the requisition. If the supervisor rejects the requisition, the employee is notified of the rejection and the process ends. If the supervisor approves the requisition, the finance officer checks budget allocation while the legal officer reviews contract terms simultaneously. Once both budget and legal reviews are completed, the procurement agent places the order with the vendor. Upon delivery, the warehouse clerk inspects the received items. If items are defective, the warehouse clerk requests replacement items from the vendor and inspects the delivery again upon arrival. Once the items pass inspection, the inventory specialist registers the assets in the system and the process terminates successfully.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Create Purchase Requisition",
+        "actor": "Employee"
+      },
+      {
+        "id": "T2",
+        "name": "Review Requisition",
+        "actor": "Department Supervisor"
+      },
+      {
+        "id": "T3",
+        "name": "Notify Employee of Rejection",
+        "actor": "Department Supervisor"
+      },
+      {
+        "id": "T4",
+        "name": "Check Budget Allocation",
+        "actor": "Finance Officer"
+      },
+      {
+        "id": "T5",
+        "name": "Review Contract Terms",
+        "actor": "Legal Officer"
+      },
+      {
+        "id": "T6",
+        "name": "Place Order with Vendor",
+        "actor": "Procurement Agent"
+      },
+      {
+        "id": "T7",
+        "name": "Inspect Received Items",
+        "actor": "Warehouse Clerk"
+      },
+      {
+        "id": "T8",
+        "name": "Request Replacement Items",
+        "actor": "Warehouse Clerk"
+      },
+      {
+        "id": "T9",
+        "name": "Register Assets in System",
+        "actor": "Inventory Specialist"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_REJ",
+        "type": "end",
+        "name": "Requisition Rejected"
+      },
+      {
+        "id": "E_END_SUCC",
+        "type": "end",
+        "name": "Assets Registered"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR_1",
+        "type": "exclusive",
+        "condition": "Supervisor Approval?"
+      },
+      {
+        "id": "GW_AND_SPLIT",
+        "type": "parallel",
+        "condition": "Parallel Reviews"
+      },
+      {
+        "id": "GW_AND_JOIN",
+        "type": "parallel",
+        "condition": "Synchronize Reviews"
+      },
+      {
+        "id": "GW_XOR_2",
+        "type": "exclusive",
+        "condition": "Items Defective?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR_1",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_1",
+        "to": "T3",
+        "label": "Rejected"
+      },
+      {
+        "from": "T3",
+        "to": "E_END_REJ",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_1",
+        "to": "GW_AND_SPLIT",
+        "label": "Approved"
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "GW_AND_JOIN",
+        "to": "T6",
+        "label": null
+      },
+      {
+        "from": "T6",
+        "to": "T7",
+        "label": null
+      },
+      {
+        "from": "T7",
+        "to": "GW_XOR_2",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_2",
+        "to": "T8",
+        "label": "Defective"
+      },
+      {
+        "from": "T8",
+        "to": "T7",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_2",
+        "to": "T9",
+        "label": "Passed"
+      },
+      {
+        "from": "T9",
+        "to": "E_END_SUCC",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Employee"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Department Supervisor",
+        "Supervisor"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Notify Rejection",
+        "Notify Employee"
+      ],
+      "actors": [
+        "Department Supervisor",
+        "Supervisor",
+        "Employee"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Check Budget"
+      ],
+      "actors": [
+        "Finance Officer"
+      ]
+    },
+    "T5": {
+      "aliases": [],
+      "actors": [
+        "Legal Officer"
+      ]
+    },
+    "T6": {
+      "aliases": [
+        "Place Order"
+      ],
+      "actors": [
+        "Procurement Agent"
+      ]
+    },
+    "T7": {
+      "aliases": [
+        "Inspect Items",
+        "Inspect Delivery"
+      ],
+      "actors": [
+        "Warehouse Clerk"
+      ]
+    },
+    "T8": {
+      "aliases": [
+        "Request Replacement"
+      ],
+      "actors": [
+        "Warehouse Clerk"
+      ]
+    },
+    "T9": {
+      "aliases": [
+        "Register Assets"
+      ],
+      "actors": [
+        "Inventory Specialist"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Rejected": [
+      "No",
+      "Requisition Rejected"
+    ],
+    "Approved": [
+      "Yes",
+      "Requisition Approved"
+    ],
+    "Defective": [
+      "Yes",
+      "Items Defective"
+    ],
+    "Passed": [
+      "No",
+      "Passed Inspection",
+      "Not Defective"
+    ]
+  },
+  "notes": "The spec accepts either the supervisor or the employee as actor of T3 (passive 'the employee is notified')."
+}

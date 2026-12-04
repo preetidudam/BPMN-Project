@@ -1,0 +1,49 @@
+{
+  "_doc": "Discourse markers grouped by meaning and by grammatical role. 'subordinators' only count when the word introduces a clause (dependency 'mark'); 'adverbs' only when attached as an adverbial modifier; 'phrases' are matched as contiguous lowercase token sequences; 'patterns' are regular expressions over the lowercase sentence text. All entries are lowercase.",
+  "sequence": {
+    "adverbs": ["then", "next", "afterwards", "afterward", "subsequently", "finally", "later", "thereafter", "first", "firstly", "lastly", "eventually"],
+    "phrases": ["after that", "after this", "following this", "at the end"]
+  },
+  "temporal": {
+    "before_subordinators": ["before", "until"],
+    "after_subordinators": ["after", "once", "when", "whenever", "as soon as", "upon"],
+    "_doc": "'until' is listed under loop as well; a clause introduced by 'until' is a loop cue in P1 and is declined."
+  },
+  "conditional": {
+    "subordinators": ["if", "unless", "whether", "provided"],
+    "adverbs": ["otherwise", "else", "alternatively", "instead"],
+    "phrases": ["in case", "depending on", "if not", "if so", "in that case", "in either case", "in both cases", "either way"]
+  },
+  "parallel": {
+    "subordinators": ["while", "whilst"],
+    "adverbs": ["simultaneously", "concurrently", "meanwhile", "meantime"],
+    "phrases": ["at the same time", "in parallel", "in the meantime", "parallel to"]
+  },
+  "loop": {
+    "subordinators": ["until"],
+    "adverbs": ["again", "repeatedly"],
+    "phrases": ["back to", "once more", "one more time", "another round"],
+    "verbs": ["repeat", "iterate", "loop", "redo", "resubmit", "recheck", "reinspect", "reevaluate", "reassess", "rereview"]
+  },
+  "termination": {
+    "_doc": "A clause whose subject head is one of 'subjects' and whose verb lemma is one of 'verbs' ends the process.",
+    "subjects": ["process", "workflow", "procedure", "case", "flow"],
+    "verbs": ["end", "complete", "finish", "terminate", "conclude", "close", "stop"]
+  },
+  "hedges": {
+    "modals": ["may", "might", "could", "can", "should", "would"],
+    "adverbs": ["sometimes", "occasionally", "possibly", "optionally", "usually", "perhaps", "maybe"],
+    "phrases": ["if necessary", "if needed", "where applicable", "as needed", "as required"]
+  },
+  "timer": {
+    "_doc": "Time-based behaviour (timer events) is outside the V1 subset.",
+    "patterns": [
+      "\\bwithin \\w+ (?:minute|hour|day|week|month|year|business day|working day)s?\\b",
+      "\\bafter \\w+ (?:minute|hour|day|week|month|year|business day|working day)s?\\b",
+      "\\bevery (?:\\w+ )?(?:minute|hour|day|week|month|year|morning|evening)s?\\b",
+      "\\b(?:daily|weekly|monthly|yearly|annually)\\b",
+      "\\bwaits? (?:for )?\\w+ (?:minute|hour|day|week|month)s?\\b",
+      "\\bdeadline\\b"
+    ]
+  }
+}

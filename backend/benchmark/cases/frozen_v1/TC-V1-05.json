@@ -1,0 +1,135 @@
+{
+  "id": "TC-V1-05",
+  "title": "Cross-Departmental Commercial Loan Application",
+  "split": "frozen",
+  "categories": [
+    "sequential",
+    "multi_actor"
+  ],
+  "source": "V1_BPMN_BENCHMARK_SPECIFICATION.md TEST 5",
+  "verification": {
+    "status": "spec",
+    "by": "V1_BPMN_BENCHMARK_SPECIFICATION.md (frozen v1.0.0)",
+    "date": "2026-09-10",
+    "notes": "Gold transcribed from the specification's expected tasks, gateways and flows."
+  },
+  "text": "A customer submits a commercial loan application. A loan intake officer reviews the documentation for completeness. Next, a credit analyst assesses the financial risk profile. After risk assessment, the branch manager makes the final lending decision. Finally, the loan administrator issues the loan agreement package to the customer, and the process ends.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Loan Application",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Review Documentation",
+        "actor": "Loan Intake Officer"
+      },
+      {
+        "id": "T3",
+        "name": "Assess Financial Risk Profile",
+        "actor": "Credit Analyst"
+      },
+      {
+        "id": "T4",
+        "name": "Make Lending Decision",
+        "actor": "Branch Manager"
+      },
+      {
+        "id": "T5",
+        "name": "Issue Loan Agreement Package",
+        "actor": "Loan Administrator"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Loan Package Issued"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Submit Commercial Loan Application"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Review Documentation for Completeness"
+      ],
+      "actors": [
+        "Loan Intake Officer"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Assess Risk Profile"
+      ],
+      "actors": [
+        "Credit Analyst"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Make Final Lending Decision"
+      ],
+      "actors": [
+        "Branch Manager"
+      ]
+    },
+    "T5": {
+      "aliases": [
+        "Issue Loan Agreement"
+      ],
+      "actors": [
+        "Loan Administrator"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

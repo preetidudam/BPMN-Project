@@ -1,0 +1,126 @@
+{
+  "id": "DEV-C03",
+  "title": "Purchase Routing",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "implicit_condition",
+    "multi_actor",
+    "amount_threshold"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The buyer requests a quote. For purchases under 1,000 dollars, the buyer orders directly from the supplier. Larger purchases go through a tender run by the procurement team.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Request Quote",
+        "actor": "Buyer"
+      },
+      {
+        "id": "T2",
+        "name": "Order Directly from Supplier",
+        "actor": "Buyer"
+      },
+      {
+        "id": "T3",
+        "name": "Run Tender",
+        "actor": "Procurement Team"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_D",
+        "type": "end",
+        "name": "Ordered Directly"
+      },
+      {
+        "id": "E_END_T",
+        "type": "end",
+        "name": "Tender Run"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW",
+        "type": "exclusive",
+        "condition": "Purchase Under 1,000 Dollars?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "GW",
+        "label": null
+      },
+      {
+        "from": "GW",
+        "to": "T2",
+        "label": "Under 1,000 Dollars"
+      },
+      {
+        "from": "GW",
+        "to": "T3",
+        "label": "1,000 Dollars or More"
+      },
+      {
+        "from": "T2",
+        "to": "E_END_D",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END_T",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Buyer"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Order Directly"
+      ],
+      "actors": [
+        "Buyer"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Procurement Team"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Under 1,000 Dollars": [
+      "Yes"
+    ],
+    "1,000 Dollars or More": [
+      "No",
+      "Larger Purchases"
+    ]
+  }
+}

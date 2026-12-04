@@ -1,0 +1,99 @@
+{
+  "id": "DEV-17",
+  "title": "Visitor Reception (separate coordinated verbs)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "coordination"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The receptionist greets the visitor and issues a visitor badge. The host escorts the visitor to the meeting room.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Greet Visitor",
+        "actor": "Receptionist"
+      },
+      {
+        "id": "T2",
+        "name": "Issue Visitor Badge",
+        "actor": "Receptionist"
+      },
+      {
+        "id": "T3",
+        "name": "Escort Visitor",
+        "actor": "Host"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Visitor Escorted"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Receptionist"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Issue Badge"
+      ],
+      "actors": [
+        "Receptionist"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Escort Visitor to Meeting Room"
+      ],
+      "actors": [
+        "Host"
+      ]
+    }
+  },
+  "label_aliases": {},
+  "notes": "Policy: greeting and issuing a badge are distinct activities with different objects -> two tasks."
+}

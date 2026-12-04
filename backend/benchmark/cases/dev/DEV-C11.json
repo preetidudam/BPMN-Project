@@ -1,0 +1,147 @@
+{
+  "id": "DEV-C11",
+  "title": "Online Account Identity Check",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "implicit_condition",
+    "multi_actor",
+    "customer_verification"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The customer opens an account online. The system checks the customer's identity against the national register. Customers who fail the identity check are referred to a branch advisor by the system. The system activates the account for all other customers.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Open Account",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Check Customer's Identity",
+        "actor": "System"
+      },
+      {
+        "id": "T3",
+        "name": "Refer Customer to Branch Advisor",
+        "actor": "System"
+      },
+      {
+        "id": "T4",
+        "name": "Activate Account",
+        "actor": "System"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_R",
+        "type": "end",
+        "name": "Customer Referred"
+      },
+      {
+        "id": "E_END_A",
+        "type": "end",
+        "name": "Account Activated"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW",
+        "type": "exclusive",
+        "condition": "Identity Check Passed?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW",
+        "label": null
+      },
+      {
+        "from": "GW",
+        "to": "T3",
+        "label": "Failed"
+      },
+      {
+        "from": "GW",
+        "to": "T4",
+        "label": "Passed"
+      },
+      {
+        "from": "T3",
+        "to": "E_END_R",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END_A",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Open Account Online"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Check Identity"
+      ],
+      "actors": [
+        "System"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Refer Customer"
+      ],
+      "actors": [
+        "System"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "System"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Failed": [
+      "No",
+      "Fail"
+    ],
+    "Passed": [
+      "Yes",
+      "Pass"
+    ]
+  }
+}

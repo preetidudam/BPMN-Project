@@ -1,0 +1,145 @@
+{
+  "id": "DEV-06",
+  "title": "Restaurant Order (three parallel branches)",
+  "split": "dev",
+  "categories": [
+    "parallel",
+    "multi_actor"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "When a customer order is confirmed, the kitchen prepares the food, the bar prepares the drinks, and the cashier prints the receipt at the same time. Once all three tasks are finished, the waiter serves the order to the customer. The process then ends.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Prepare Food",
+        "actor": "Kitchen"
+      },
+      {
+        "id": "T2",
+        "name": "Prepare Drinks",
+        "actor": "Bar"
+      },
+      {
+        "id": "T3",
+        "name": "Print Receipt",
+        "actor": "Cashier"
+      },
+      {
+        "id": "T4",
+        "name": "Serve Order",
+        "actor": "Waiter"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Order Confirmed"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Order Served"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_AND_SPLIT",
+        "type": "parallel",
+        "condition": "Parallel Preparation"
+      },
+      {
+        "id": "GW_AND_JOIN",
+        "type": "parallel",
+        "condition": "Synchronize Preparation"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "GW_AND_SPLIT",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "GW_AND_JOIN",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Kitchen",
+        "Kitchen Staff"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Bar",
+        "Bar Staff",
+        "Bartender"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Cashier"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Serve Order to Customer"
+      ],
+      "actors": [
+        "Waiter"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

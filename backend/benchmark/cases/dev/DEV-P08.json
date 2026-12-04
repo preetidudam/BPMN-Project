@@ -1,0 +1,119 @@
+{
+  "id": "DEV-P08",
+  "title": "Paraphrase of DEV-01: Library Book Return (single actor)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "single_actor",
+    "paraphrase"
+  ],
+  "source": "Paraphrase of DEV-01 (P1 Step 5)",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "A librarian receives a returned book. She inspects it for damage and then updates the loan record. Finally, she places the book back on the shelf.",
+  "expects_model": true,
+  "paraphrase_of": "DEV-01",
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Receive Returned Book",
+        "actor": "Librarian"
+      },
+      {
+        "id": "T2",
+        "name": "Inspect Book for Damage",
+        "actor": "Librarian"
+      },
+      {
+        "id": "T3",
+        "name": "Update Loan Record",
+        "actor": "Librarian"
+      },
+      {
+        "id": "T4",
+        "name": "Place Book on Shelf",
+        "actor": "Librarian"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Book Returned"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Receive Book"
+      ],
+      "actors": [
+        "Librarian"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Inspect Book"
+      ],
+      "actors": [
+        "Librarian"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Librarian"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Place Book Back on Shelf",
+        "Shelve Book"
+      ],
+      "actors": [
+        "Librarian"
+      ]
+    }
+  },
+  "label_aliases": {},
+  "notes": "Subject and object pronouns; 'and then' between two verbs."
+}

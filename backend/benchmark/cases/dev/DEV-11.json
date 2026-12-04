@@ -1,0 +1,32 @@
+{
+  "id": "DEV-11",
+  "title": "Order Handling (underspecified)",
+  "split": "dev",
+  "categories": [
+    "ambiguous_text"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "Orders are checked. If the order is valid, it is packed and shipped. The invoice is sent and the payment is recorded.",
+  "expects_model": false,
+  "expected_ambiguities": [
+    {
+      "type": "MISSING_ELSE_BRANCH",
+      "about": "Nothing is said about invalid orders."
+    },
+    {
+      "type": "BRANCH_SCOPE",
+      "about": "It is unclear whether sending the invoice and recording payment happen only for valid orders."
+    },
+    {
+      "type": "UNKNOWN_ACTOR",
+      "about": "Every clause is passive without an agent, so no actor is named."
+    }
+  ],
+  "notes": "Correct behaviour is to ask for clarification, not to invent an invalid-order path or an actor."
+}

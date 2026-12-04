@@ -1,0 +1,116 @@
+{
+  "id": "DEV-01",
+  "title": "Library Book Return (single actor)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "single_actor"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "A librarian receives a returned book. The librarian inspects the book for damage. Then the librarian updates the loan record. Finally, the librarian places the book back on the shelf and the process ends.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Receive Returned Book",
+        "actor": "Librarian"
+      },
+      {
+        "id": "T2",
+        "name": "Inspect Book for Damage",
+        "actor": "Librarian"
+      },
+      {
+        "id": "T3",
+        "name": "Update Loan Record",
+        "actor": "Librarian"
+      },
+      {
+        "id": "T4",
+        "name": "Place Book on Shelf",
+        "actor": "Librarian"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Book Returned"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Receive Book"
+      ],
+      "actors": [
+        "Librarian"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Inspect Book"
+      ],
+      "actors": [
+        "Librarian"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Librarian"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Place Book Back on Shelf",
+        "Shelve Book"
+      ],
+      "actors": [
+        "Librarian"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

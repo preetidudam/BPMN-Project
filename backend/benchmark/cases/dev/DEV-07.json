@@ -1,0 +1,204 @@
+{
+  "id": "DEV-07",
+  "title": "Water Damage Repair (parallel block inside a decision)",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "parallel",
+    "nested_and_in_xor",
+    "multi_actor"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "A tenant reports water damage in an apartment. The property manager assesses the damage. If the damage is severe, the plumber repairs the leaking pipe while the cleaning crew dries the apartment at the same time. After both activities are completed, the property manager inspects the apartment. If the damage is minor, the property manager schedules a routine repair visit. The process ends after the inspection or after the visit is scheduled.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Report Water Damage",
+        "actor": "Tenant"
+      },
+      {
+        "id": "T2",
+        "name": "Assess Damage",
+        "actor": "Property Manager"
+      },
+      {
+        "id": "T3",
+        "name": "Repair Leaking Pipe",
+        "actor": "Plumber"
+      },
+      {
+        "id": "T4",
+        "name": "Dry Apartment",
+        "actor": "Cleaning Crew"
+      },
+      {
+        "id": "T5",
+        "name": "Inspect Apartment",
+        "actor": "Property Manager"
+      },
+      {
+        "id": "T6",
+        "name": "Schedule Routine Repair Visit",
+        "actor": "Property Manager"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_SEV",
+        "type": "end",
+        "name": "Apartment Inspected"
+      },
+      {
+        "id": "E_END_MIN",
+        "type": "end",
+        "name": "Visit Scheduled"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR",
+        "type": "exclusive",
+        "condition": "Is Damage Severe?"
+      },
+      {
+        "id": "GW_AND_SPLIT",
+        "type": "parallel",
+        "condition": "Parallel Repair"
+      },
+      {
+        "id": "GW_AND_JOIN",
+        "type": "parallel",
+        "condition": "Synchronize Repair"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "GW_AND_SPLIT",
+        "label": "Severe"
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "GW_AND_JOIN",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "E_END_SEV",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T6",
+        "label": "Minor"
+      },
+      {
+        "from": "T6",
+        "to": "E_END_MIN",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Report Damage"
+      ],
+      "actors": [
+        "Tenant"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Property Manager"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Repair Pipe"
+      ],
+      "actors": [
+        "Plumber"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "Cleaning Crew"
+      ]
+    },
+    "T5": {
+      "aliases": [],
+      "actors": [
+        "Property Manager"
+      ]
+    },
+    "T6": {
+      "aliases": [
+        "Schedule Repair Visit"
+      ],
+      "actors": [
+        "Property Manager"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Severe": [
+      "Yes",
+      "Damage Severe"
+    ],
+    "Minor": [
+      "No",
+      "Damage Minor"
+    ]
+  }
+}

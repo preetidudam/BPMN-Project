@@ -1,0 +1,100 @@
+{
+  "id": "DEV-20",
+  "title": "Site Audit (light verbs)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "light_verb"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The auditor carries out a site inspection. The audit lead then makes a final assessment. The compliance team prepares the audit report.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Carry Out Site Inspection",
+        "actor": "Auditor"
+      },
+      {
+        "id": "T2",
+        "name": "Make Final Assessment",
+        "actor": "Audit Lead"
+      },
+      {
+        "id": "T3",
+        "name": "Prepare Audit Report",
+        "actor": "Compliance Team"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Audit Report Prepared"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Inspect Site",
+        "Conduct Site Inspection"
+      ],
+      "actors": [
+        "Auditor"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Assess",
+        "Make Assessment"
+      ],
+      "actors": [
+        "Audit Lead"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Compliance Team"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

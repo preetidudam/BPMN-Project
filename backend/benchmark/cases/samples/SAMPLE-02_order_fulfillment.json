@@ -1,0 +1,158 @@
+{
+  "id": "SAMPLE-02",
+  "title": "E-Commerce Order Fulfillment",
+  "split": "sample",
+  "categories": [
+    "parallel",
+    "multi_actor"
+  ],
+  "source": "frontend/src/samples.js ('order_fulfillment')",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "A customer places an order on the web portal. The system validates the payment. Then warehouse staff packs the goods while the logistics team arranges carrier pickup concurrently. Once both packing and pickup scheduling are complete, the carrier delivers the package to the customer and the order is marked completed.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Place Order on Web Portal",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Validate Payment",
+        "actor": "System"
+      },
+      {
+        "id": "T3",
+        "name": "Pack Goods",
+        "actor": "Warehouse Staff"
+      },
+      {
+        "id": "T4",
+        "name": "Arrange Carrier Pickup",
+        "actor": "Logistics Team"
+      },
+      {
+        "id": "T5",
+        "name": "Deliver Package",
+        "actor": "Carrier"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Order Completed"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_AND_SPLIT",
+        "type": "parallel",
+        "condition": "Parallel Fulfillment"
+      },
+      {
+        "id": "GW_AND_JOIN",
+        "type": "parallel",
+        "condition": "Synchronize Fulfillment"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_AND_SPLIT",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "GW_AND_JOIN",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Place Order"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "System"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Warehouse Staff"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Arrange Pickup"
+      ],
+      "actors": [
+        "Logistics Team"
+      ]
+    },
+    "T5": {
+      "aliases": [
+        "Deliver Package to Customer"
+      ],
+      "actors": [
+        "Carrier"
+      ]
+    }
+  },
+  "label_aliases": {},
+  "notes": "Judgement call for review: 'the order is marked completed' is modelled as the end event, not a task."
+}

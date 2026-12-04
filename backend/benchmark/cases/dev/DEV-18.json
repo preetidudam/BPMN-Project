@@ -1,0 +1,97 @@
+{
+  "id": "DEV-18",
+  "title": "Truck Dispatch (before/after reordering)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "ordering"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "Before the driver loads the truck, the dispatcher prints the delivery list. After the truck is loaded, the driver delivers the goods to the store.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Print Delivery List",
+        "actor": "Dispatcher"
+      },
+      {
+        "id": "T2",
+        "name": "Load Truck",
+        "actor": "Driver"
+      },
+      {
+        "id": "T3",
+        "name": "Deliver Goods",
+        "actor": "Driver"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Goods Delivered"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Dispatcher"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Driver"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Deliver Goods to Store"
+      ],
+      "actors": [
+        "Driver"
+      ]
+    }
+  },
+  "label_aliases": {},
+  "notes": "'Before' puts printing first; 'After the truck is loaded' refers back to the loading step."
+}

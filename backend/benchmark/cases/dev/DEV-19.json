@@ -1,0 +1,120 @@
+{
+  "id": "DEV-19",
+  "title": "Travel Request (phrasal verbs, recipient, object pronoun)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "phrasal_verb"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The employee fills in the travel request form and sends it to the line manager. The line manager signs off the request. The travel desk books the flight.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Fill In Travel Request Form",
+        "actor": "Employee"
+      },
+      {
+        "id": "T2",
+        "name": "Send Travel Request Form",
+        "actor": "Employee"
+      },
+      {
+        "id": "T3",
+        "name": "Sign Off Request",
+        "actor": "Line Manager"
+      },
+      {
+        "id": "T4",
+        "name": "Book Flight",
+        "actor": "Travel Desk"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Flight Booked"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Fill In Form",
+        "Fill In Request Form"
+      ],
+      "actors": [
+        "Employee"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Send Form",
+        "Send Form to Line Manager",
+        "Send Request"
+      ],
+      "actors": [
+        "Employee"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Sign Off Travel Request",
+        "Approve Request"
+      ],
+      "actors": [
+        "Line Manager"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "Travel Desk"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

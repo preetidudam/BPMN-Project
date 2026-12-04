@@ -1,0 +1,150 @@
+{
+  "id": "TC-V1-02",
+  "title": "Employee Expense Reimbursement Decision",
+  "split": "frozen",
+  "categories": [
+    "xor",
+    "multi_actor"
+  ],
+  "source": "V1_BPMN_BENCHMARK_SPECIFICATION.md TEST 2",
+  "verification": {
+    "status": "spec",
+    "by": "V1_BPMN_BENCHMARK_SPECIFICATION.md (frozen v1.0.0)",
+    "date": "2026-09-10",
+    "notes": "Gold transcribed from the specification's expected tasks, gateways and flows."
+  },
+  "text": "An employee submits an expense claim. The department manager reviews the claim. If the expense is approved, the finance clerk processes the reimbursement payment. If the expense is rejected, the manager sends a rejection notice to the employee. In both cases, the process terminates.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Expense Claim",
+        "actor": "Employee"
+      },
+      {
+        "id": "T2",
+        "name": "Review Expense Claim",
+        "actor": "Department Manager"
+      },
+      {
+        "id": "T3",
+        "name": "Process Reimbursement Payment",
+        "actor": "Finance Clerk"
+      },
+      {
+        "id": "T4",
+        "name": "Send Rejection Notice",
+        "actor": "Department Manager"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_APP",
+        "type": "end",
+        "name": "Expense Reimbursed"
+      },
+      {
+        "id": "E_END_REJ",
+        "type": "end",
+        "name": "Expense Rejected"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR",
+        "type": "exclusive",
+        "condition": "Is Expense Approved?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T3",
+        "label": "Approved"
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T4",
+        "label": "Rejected"
+      },
+      {
+        "from": "T3",
+        "to": "E_END_APP",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "E_END_REJ",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Employee"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Review Claim"
+      ],
+      "actors": [
+        "Department Manager",
+        "Manager"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Process Payment",
+        "Process Reimbursement"
+      ],
+      "actors": [
+        "Finance Clerk"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Send Rejection Notice to Employee"
+      ],
+      "actors": [
+        "Department Manager",
+        "Manager"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Approved": [
+      "Yes",
+      "Expense Approved"
+    ],
+    "Rejected": [
+      "No",
+      "Expense Rejected",
+      "Not Approved"
+    ]
+  },
+  "notes": "The spec also accepts a single end event after an exclusive merge; task-level scoring treats both as equivalent."
+}

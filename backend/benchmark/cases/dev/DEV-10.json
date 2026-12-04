@@ -1,0 +1,281 @@
+{
+  "id": "DEV-10",
+  "title": "Insurance Claim (loop, parallel and decision combined)",
+  "split": "dev",
+  "categories": [
+    "loop",
+    "xor",
+    "parallel",
+    "combined",
+    "multi_actor"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "A customer submits an insurance claim. The claims officer checks the claim for completeness. If information is missing, the claims officer requests the missing information from the customer, the customer provides it, and the claims officer checks the claim again. Once the claim is complete, the damage assessor inspects the damage while the fraud analyst screens the claim for fraud at the same time. After both checks are finished, the claims manager decides on the claim. If the claim is approved, the finance team pays the compensation. If the claim is rejected, the claims manager sends a rejection letter to the customer. The process ends after payment or rejection.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Insurance Claim",
+        "actor": "Customer"
+      },
+      {
+        "id": "T2",
+        "name": "Check Claim for Completeness",
+        "actor": "Claims Officer"
+      },
+      {
+        "id": "T3",
+        "name": "Request Missing Information",
+        "actor": "Claims Officer"
+      },
+      {
+        "id": "T4",
+        "name": "Provide Missing Information",
+        "actor": "Customer"
+      },
+      {
+        "id": "T5",
+        "name": "Inspect Damage",
+        "actor": "Damage Assessor"
+      },
+      {
+        "id": "T6",
+        "name": "Screen Claim for Fraud",
+        "actor": "Fraud Analyst"
+      },
+      {
+        "id": "T7",
+        "name": "Decide on Claim",
+        "actor": "Claims Manager"
+      },
+      {
+        "id": "T8",
+        "name": "Pay Compensation",
+        "actor": "Finance Team"
+      },
+      {
+        "id": "T9",
+        "name": "Send Rejection Letter",
+        "actor": "Claims Manager"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END_PAID",
+        "type": "end",
+        "name": "Compensation Paid"
+      },
+      {
+        "id": "E_END_REJ",
+        "type": "end",
+        "name": "Claim Rejected"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR_1",
+        "type": "exclusive",
+        "condition": "Is Claim Complete?"
+      },
+      {
+        "id": "GW_AND_SPLIT",
+        "type": "parallel",
+        "condition": "Parallel Checks"
+      },
+      {
+        "id": "GW_AND_JOIN",
+        "type": "parallel",
+        "condition": "Synchronize Checks"
+      },
+      {
+        "id": "GW_XOR_2",
+        "type": "exclusive",
+        "condition": "Is Claim Approved?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR_1",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_1",
+        "to": "T3",
+        "label": "Information Missing"
+      },
+      {
+        "from": "T3",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_1",
+        "to": "GW_AND_SPLIT",
+        "label": "Complete"
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T6",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "T6",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "GW_AND_JOIN",
+        "to": "T7",
+        "label": null
+      },
+      {
+        "from": "T7",
+        "to": "GW_XOR_2",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_2",
+        "to": "T8",
+        "label": "Approved"
+      },
+      {
+        "from": "GW_XOR_2",
+        "to": "T9",
+        "label": "Rejected"
+      },
+      {
+        "from": "T8",
+        "to": "E_END_PAID",
+        "label": null
+      },
+      {
+        "from": "T9",
+        "to": "E_END_REJ",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Submit Claim"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Check Claim"
+      ],
+      "actors": [
+        "Claims Officer"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Claims Officer"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Provide Information"
+      ],
+      "actors": [
+        "Customer"
+      ]
+    },
+    "T5": {
+      "aliases": [],
+      "actors": [
+        "Damage Assessor"
+      ]
+    },
+    "T6": {
+      "aliases": [
+        "Screen for Fraud"
+      ],
+      "actors": [
+        "Fraud Analyst"
+      ]
+    },
+    "T7": {
+      "aliases": [
+        "Make Claim Decision"
+      ],
+      "actors": [
+        "Claims Manager"
+      ]
+    },
+    "T8": {
+      "aliases": [],
+      "actors": [
+        "Finance Team"
+      ]
+    },
+    "T9": {
+      "aliases": [],
+      "actors": [
+        "Claims Manager"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Information Missing": [
+      "No",
+      "Incomplete",
+      "Missing"
+    ],
+    "Complete": [
+      "Yes"
+    ],
+    "Approved": [
+      "Yes",
+      "Approve"
+    ],
+    "Rejected": [
+      "No",
+      "Reject",
+      "Not Approved"
+    ]
+  }
+}

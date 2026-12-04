@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *, .dark, .dark *));
+
+:root, [data-theme="light"], .light {
+  --bg-app: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-secondary: #f8fafc;
+  --bg-input: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --primary: #007074;
+  --primary-hover: #005a5d;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  --canvas-bg: #ffffff;
+  --canvas-grid: #cbd5e1;
+  --canvas-palette-bg: #ffffff;
+  --canvas-palette-border: #e2e8f0;
+}
+
+[data-theme="dark"], .dark {
+  --bg-app: #0b0f19;
+  --bg-surface: #111827;
+  --bg-surface-secondary: #1e293b;
+  --bg-input: #1e293b;
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --primary: #2dd4bf;
+  --primary-hover: #14b8a6;
+  --card-bg: #111827;
+  --card-border: #1e293b;
+  --card-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.35);
+  --canvas-bg: #0b0f19;
+  --canvas-grid: #1e293b;
+  --canvas-palette-bg: #111827;
+  --canvas-palette-border: #334155;
+}
+
+@layer base {
+  html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-app) !important;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+}
+
+/* Custom crisp scrollbar for enterprise UI */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* BPMN-JS Diagram Canvas & Plain Solid Surface */
+.bpmn-canvas-wrapper {
+  background-color: var(--canvas-bg) !important;
+  background-image: none !important;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.bpmn-canvas-wrapper .djs-container {
+  overflow: hidden;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Hide default floating bpmn-js palette since we have a dedicated clean left tool rail */
+.bpmn-canvas-wrapper .djs-palette {
+  display: none !important;
+}
+
+.bpmn-canvas-wrapper .bjs-powered-by {
+  display: none !important;
+}
+
+/* Polished Context Pad on BPMN Elements */
+.bpmn-canvas-wrapper .djs-context-pad {
+  background: var(--canvas-palette-bg) !important;
+  border: 1px solid var(--canvas-palette-border) !important;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.12);
+}
+
+/* Dark Mode BPMN Diagram Rendering Adjustments */
+.dark .bpmn-canvas-wrapper .djs-element .djs-visual rect,
+.dark .bpmn-canvas-wrapper .djs-element .djs-visual circle,
+.dark .bpmn-canvas-wrapper .djs-element .djs-visual polygon,
+[data-theme="dark"] .bpmn-canvas-wrapper .djs-element .djs-visual rect,
+[data-theme="dark"] .bpmn-canvas-wrapper .djs-element .djs-visual circle,
+[data-theme="dark"] .bpmn-canvas-wrapper .djs-element .djs-visual polygon {
+  fill: #1e293b !important;
+  stroke: #94a3b8 !important;
+}
+
+.dark .bpmn-canvas-wrapper .djs-element .djs-visual path,
+[data-theme="dark"] .bpmn-canvas-wrapper .djs-element .djs-visual path {
+  stroke: #94a3b8 !important;
+}
+
+.dark .bpmn-canvas-wrapper .djs-element.djs-connection .djs-visual path,
+[data-theme="dark"] .bpmn-canvas-wrapper .djs-element.djs-connection .djs-visual path {
+  stroke: #94a3b8 !important;
+}
+
+.dark .bpmn-canvas-wrapper .djs-element .djs-visual text,
+[data-theme="dark"] .bpmn-canvas-wrapper .djs-element .djs-visual text {
+  fill: #f1f5f9 !important;
+}
+
+.dark .bpmn-canvas-wrapper .djs-element.selected .djs-visual rect,
+.dark .bpmn-canvas-wrapper .djs-element.selected .djs-visual circle,
+.dark .bpmn-canvas-wrapper .djs-element.selected .djs-visual polygon,
+[data-theme="dark"] .bpmn-canvas-wrapper .djs-element.selected .djs-visual rect,
+[data-theme="dark"] .bpmn-canvas-wrapper .djs-element.selected .djs-visual circle,
+[data-theme="dark"] .bpmn-canvas-wrapper .djs-element.selected .djs-visual polygon {
+  stroke: #2dd4bf !important;
+  stroke-width: 2px !important;
+}
+
+.dark .bpmn-canvas-wrapper .djs-element.selected.djs-connection .djs-visual path,
+[data-theme="dark"] .bpmn-canvas-wrapper .djs-element.selected.djs-connection .djs-visual path {
+  stroke: #2dd4bf !important;
+  stroke-width: 2.5px !important;
+}
+
+.dark .bpmn-canvas-wrapper marker path,
+[data-theme="dark"] .bpmn-canvas-wrapper marker path {
+  fill: #94a3b8 !important;
+  stroke: #94a3b8 !important;
+}

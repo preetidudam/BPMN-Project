@@ -1,0 +1,145 @@
+{
+  "id": "DEV-09",
+  "title": "Thesis Review Loop",
+  "split": "dev",
+  "categories": [
+    "loop",
+    "xor",
+    "multi_actor"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "A student submits a thesis draft. The supervisor reviews the draft and writes feedback. If changes are needed, the student revises the draft and submits it again for review. This cycle repeats until the supervisor accepts the draft. Once the draft is accepted, the examination office registers the thesis for defense, and the process ends.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Submit Thesis Draft",
+        "actor": "Student"
+      },
+      {
+        "id": "T2",
+        "name": "Review Draft and Write Feedback",
+        "actor": "Supervisor"
+      },
+      {
+        "id": "T3",
+        "name": "Revise Draft",
+        "actor": "Student"
+      },
+      {
+        "id": "T4",
+        "name": "Register Thesis for Defense",
+        "actor": "Examination Office"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Thesis Registered"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_XOR",
+        "type": "exclusive",
+        "condition": "Is Draft Accepted?"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T3",
+        "label": "Changes Needed"
+      },
+      {
+        "from": "T3",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T4",
+        "label": "Accepted"
+      },
+      {
+        "from": "T4",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Submit Draft"
+      ],
+      "actors": [
+        "Student"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Review Draft",
+        "Write Feedback"
+      ],
+      "actors": [
+        "Supervisor"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Revise and Resubmit Draft"
+      ],
+      "actors": [
+        "Student"
+      ]
+    },
+    "T4": {
+      "aliases": [
+        "Register Thesis"
+      ],
+      "actors": [
+        "Examination Office"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Changes Needed": [
+      "No",
+      "Not Accepted",
+      "Revisions Needed"
+    ],
+    "Accepted": [
+      "Yes"
+    ]
+  },
+  "notes": "The resubmission re-enters the review task (loop target T2), not the initial submission."
+}

@@ -1,0 +1,194 @@
+{
+  "id": "DEV-08",
+  "title": "Laptop Provisioning (decision inside a parallel branch)",
+  "split": "dev",
+  "categories": [
+    "parallel",
+    "xor",
+    "nested_xor_in_and",
+    "merge",
+    "multi_actor"
+  ],
+  "source": "Authored for P0 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored during P0; awaiting review and sign-off by the project team."
+  },
+  "text": "After a new laptop order is approved, the IT technician configures the laptop while the procurement officer arranges the delivery at the same time. During configuration, if the laptop requires a licensed software package, the IT technician installs the licensed software; otherwise, the IT technician installs the standard software image. Once the laptop is configured and the delivery is arranged, the courier delivers the laptop to the employee, and the process ends.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Configure Laptop",
+        "actor": "IT Technician"
+      },
+      {
+        "id": "T2",
+        "name": "Install Licensed Software",
+        "actor": "IT Technician"
+      },
+      {
+        "id": "T3",
+        "name": "Install Standard Software Image",
+        "actor": "IT Technician"
+      },
+      {
+        "id": "T4",
+        "name": "Arrange Delivery",
+        "actor": "Procurement Officer"
+      },
+      {
+        "id": "T5",
+        "name": "Deliver Laptop",
+        "actor": "Courier"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Laptop Order Approved"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Laptop Delivered"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW_AND_SPLIT",
+        "type": "parallel",
+        "condition": "Parallel Provisioning"
+      },
+      {
+        "id": "GW_XOR",
+        "type": "exclusive",
+        "condition": "Licensed Software Required?"
+      },
+      {
+        "id": "GW_XOR_MERGE",
+        "type": "exclusive",
+        "condition": "Merge Software Paths"
+      },
+      {
+        "id": "GW_AND_JOIN",
+        "type": "parallel",
+        "condition": "Synchronize Provisioning"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "GW_AND_SPLIT",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "GW_AND_SPLIT",
+        "to": "T4",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "GW_XOR",
+        "label": null
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T2",
+        "label": "Licensed Software Required"
+      },
+      {
+        "from": "GW_XOR",
+        "to": "T3",
+        "label": "Otherwise"
+      },
+      {
+        "from": "T2",
+        "to": "GW_XOR_MERGE",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "GW_XOR_MERGE",
+        "label": null
+      },
+      {
+        "from": "GW_XOR_MERGE",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "T4",
+        "to": "GW_AND_JOIN",
+        "label": null
+      },
+      {
+        "from": "GW_AND_JOIN",
+        "to": "T5",
+        "label": null
+      },
+      {
+        "from": "T5",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "IT Technician"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "IT Technician"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Install Standard Image"
+      ],
+      "actors": [
+        "IT Technician"
+      ]
+    },
+    "T4": {
+      "aliases": [],
+      "actors": [
+        "Procurement Officer"
+      ]
+    },
+    "T5": {
+      "aliases": [
+        "Deliver Laptop to Employee"
+      ],
+      "actors": [
+        "Courier"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Licensed Software Required": [
+      "Yes",
+      "Required"
+    ],
+    "Otherwise": [
+      "No",
+      "Not Required",
+      "Standard"
+    ]
+  },
+  "notes": "The exclusive merge must close before the parallel join; joining the exclusive branches directly at the parallel join would deadlock."
+}

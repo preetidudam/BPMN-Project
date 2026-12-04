@@ -1,0 +1,80 @@
+{
+  "id": "DEV-C13",
+  "title": "Eligibility Record (control)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "false_positive_control"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The clerk records the customer's eligibility status in the system. The supervisor reviews the record.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Record Eligibility Status",
+        "actor": "Clerk"
+      },
+      {
+        "id": "T2",
+        "name": "Review Record",
+        "actor": "Supervisor"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Record Reviewed"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Record Customer's Eligibility Status"
+      ],
+      "actors": [
+        "Clerk"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Supervisor"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

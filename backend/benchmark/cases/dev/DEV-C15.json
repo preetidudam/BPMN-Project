@@ -1,0 +1,80 @@
+{
+  "id": "DEV-C15",
+  "title": "Identity Check (control)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "false_positive_control"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The cashier verifies the customer's identity card. The cashier then opens the account.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Verify Identity Card",
+        "actor": "Cashier"
+      },
+      {
+        "id": "T2",
+        "name": "Open Account",
+        "actor": "Cashier"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Account Opened"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Verify Customer's Identity Card"
+      ],
+      "actors": [
+        "Cashier"
+      ]
+    },
+    "T2": {
+      "aliases": [],
+      "actors": [
+        "Cashier"
+      ]
+    }
+  },
+  "label_aliases": {}
+}

@@ -1,0 +1,25 @@
+{
+  "id": "DEV-28",
+  "title": "Patient Check (hedged step)",
+  "split": "dev",
+  "categories": [
+    "ambiguous_text",
+    "modality"
+  ],
+  "source": "Authored for P1 Step 5 development set (negative / clarification)",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The nurse measures the blood pressure. The doctor may order additional tests. The nurse records the results.",
+  "expects_model": false,
+  "expected_status": "needs_clarification",
+  "expected_ambiguities": [
+    {
+      "type": "HEDGED_ACTIVITY",
+      "about": "'may order' makes the step optional; it is unclear when it happens."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "DEV-23",
+  "title": "Project Initiation (noun-form activity)",
+  "split": "dev",
+  "categories": [
+    "sequential",
+    "multi_actor",
+    "nominalization"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The project manager drafts the project charter. Approval of the charter is then obtained from the steering committee. The project manager schedules the kick-off meeting.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Draft Project Charter",
+        "actor": "Project Manager"
+      },
+      {
+        "id": "T2",
+        "name": "Approve Charter",
+        "actor": "Steering Committee"
+      },
+      {
+        "id": "T3",
+        "name": "Schedule Kick-off Meeting",
+        "actor": "Project Manager"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Kick-off Scheduled"
+      }
+    ],
+    "gateways": [],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "T2",
+        "label": null
+      },
+      {
+        "from": "T2",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [
+        "Draft Charter"
+      ],
+      "actors": [
+        "Project Manager"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Approve Project Charter"
+      ],
+      "actors": [
+        "Steering Committee"
+      ]
+    },
+    "T3": {
+      "aliases": [
+        "Schedule Meeting"
+      ],
+      "actors": [
+        "Project Manager"
+      ]
+    }
+  },
+  "label_aliases": {},
+  "notes": "The steering committee performs the approval; the project manager obtains it."
+}

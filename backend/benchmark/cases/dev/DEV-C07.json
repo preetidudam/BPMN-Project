@@ -1,0 +1,131 @@
+{
+  "id": "DEV-C07",
+  "title": "Late Assignment Penalty",
+  "split": "dev",
+  "categories": [
+    "xor",
+    "implicit_condition",
+    "multi_actor",
+    "deadline"
+  ],
+  "source": "Authored for P1 Step 5 development set",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The student uploads the assignment. The lecturer applies a penalty to late submissions. The lecturer grades the assignment.",
+  "expects_model": true,
+  "model": {
+    "tasks": [
+      {
+        "id": "T1",
+        "name": "Upload Assignment",
+        "actor": "Student"
+      },
+      {
+        "id": "T2",
+        "name": "Apply Penalty",
+        "actor": "Lecturer"
+      },
+      {
+        "id": "T3",
+        "name": "Grade Assignment",
+        "actor": "Lecturer"
+      }
+    ],
+    "events": [
+      {
+        "id": "E_START",
+        "type": "start",
+        "name": "Process Started"
+      },
+      {
+        "id": "E_END",
+        "type": "end",
+        "name": "Assignment Graded"
+      }
+    ],
+    "gateways": [
+      {
+        "id": "GW",
+        "type": "exclusive",
+        "condition": "Submission Late?"
+      },
+      {
+        "id": "GW_M",
+        "type": "exclusive",
+        "condition": "Merge"
+      }
+    ],
+    "sequence_flows": [
+      {
+        "from": "E_START",
+        "to": "T1",
+        "label": null
+      },
+      {
+        "from": "T1",
+        "to": "GW",
+        "label": null
+      },
+      {
+        "from": "GW",
+        "to": "T2",
+        "label": "Late"
+      },
+      {
+        "from": "GW",
+        "to": "GW_M",
+        "label": "On Time"
+      },
+      {
+        "from": "T2",
+        "to": "GW_M",
+        "label": null
+      },
+      {
+        "from": "GW_M",
+        "to": "T3",
+        "label": null
+      },
+      {
+        "from": "T3",
+        "to": "E_END",
+        "label": null
+      }
+    ]
+  },
+  "task_meta": {
+    "T1": {
+      "aliases": [],
+      "actors": [
+        "Student"
+      ]
+    },
+    "T2": {
+      "aliases": [
+        "Apply Late Penalty"
+      ],
+      "actors": [
+        "Lecturer"
+      ]
+    },
+    "T3": {
+      "aliases": [],
+      "actors": [
+        "Lecturer"
+      ]
+    }
+  },
+  "label_aliases": {
+    "Late": [
+      "Yes"
+    ],
+    "On Time": [
+      "No",
+      "Otherwise"
+    ]
+  }
+}

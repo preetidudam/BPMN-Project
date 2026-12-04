@@ -1,0 +1,25 @@
+{
+  "id": "DEV-26",
+  "title": "Report Sign-off (two-referent pronoun)",
+  "split": "dev",
+  "categories": [
+    "ambiguous_text",
+    "pronoun"
+  ],
+  "source": "Authored for P1 Step 5 development set (negative / clarification)",
+  "verification": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "notes": "Authored in P1 Step 5 from the text alone (before running the engine); awaiting team review."
+  },
+  "text": "The analyst sends the report to the manager. She signs it and returns it.",
+  "expects_model": false,
+  "expected_status": "needs_clarification",
+  "expected_ambiguities": [
+    {
+      "type": "AMBIGUOUS_PRONOUN",
+      "about": "'She' could be the analyst or the manager."
+    }
+  ]
+}
